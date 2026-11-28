@@ -284,6 +284,7 @@ impl App {
             self.status = tr("Connect to the machine first (Device tab)").to_string();
             return;
         }
+        self.note_outside();
         let Some((all, secs)) = self.job_lines() else { return };
         let lines = match base_core::resume::plan(&all, from, self.safe_z(), 0.0) {
             Ok(l) => l,
