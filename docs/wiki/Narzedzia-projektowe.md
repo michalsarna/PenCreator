@@ -71,7 +71,7 @@ Każdy otwarty rysunek, **Podgląd**, G-code projektu jako tekst (**Podgląd G-c
 
 **Zwijanie, podgląd jednego kształtu, kolory i czcionka:** strzałka przy numerze wiersza, w którym zaczyna się blok (strona, element, warstwa, przejście, kształt, przejście kształtu), zwija blok do tego wiersza, a obok widać, ile wierszy ukrywa; kliknięcie tam rozwija go z powrotem. Prawy przycisk na etapie z listy zwija go lub rozwija, a **Podgląd** otwiera okienko z samym tym kształtem na materiale całej pracy, tak jakby tylko on miał być wykonany, z jego długością cięcia i czasem. Edytor ma kolory schematu kolorów; krój pisma (Noto Sans Mono, JetBrains Mono, IBM Plex Mono, Fira Mono) i rozmiar ustawia się w **Ustawienia → Opcje programu → Edytor G-code**, wspólnie dla wszystkich programów.
 * **Zapisz i Anuluj:** w **Ustawienia → Opcje programu** krój i rozmiar czcionki są stosowane po zapisaniu lub zamknięciu okna; **Anuluj** na dole okna przywraca opcje sprzed jego otwarcia.
-* **Obiekty poza obszarem roboczym:** praca składa się tylko z tego, co choć częściowo leży na obszarze roboczym. Przy otwarciu podglądu, pokazaniu G-code i starcie maszyny na dole okna pojawia się informacja, ile obiektów leży całkiem poza obszarem roboczym (albo poza obszarami roboczymi stron lub ścian) i nie wchodzi do pracy; × ją zamyka.
+* **Obiekty poza obszarem roboczym:** praca składa się tylko z tego, co choć częściowo leży na obszarze roboczym. Przy otwarciu podglądu, pokazaniu G-code i starcie maszyny na dole okna pojawia się informacja, ile obiektów leży całkiem poza obszarem roboczym (albo poza obszarami roboczymi stron lub ścian) i nie wchodzi do pracy, oraz ile wychodzi poza jego krawędź (wchodzą do pracy, ale maszyna może nie sięgnąć do całości); × ją zamyka.
 
 ## Opcje widoku
 
