@@ -62,23 +62,26 @@ impl App {
         p
     }
 
-    /// How many objects of the job lie wholly beside the work area (of both sides of a two-sided job), on layers that are drawn,
-    /// and whether the job has two sides: they are left out of the preview, the G-code and the machine.
-    pub(crate) fn outside_objects(&self) -> (usize, bool) {
+    /// How many objects of the job lie wholly beside the work area (of both sides of a two-sided job) and how many reach beyond its
+    /// edge, on layers that are drawn, and whether the job has two sides. The first are left out of the preview, the G-code and the
+    /// machine.
+    pub(crate) fn outside_objects(&self) -> (usize, usize, bool) {
         let made = |l: usize| self.layers.get(l).is_some_and(|l| l.enabled);
         let (w, h) = (self.device.area.x, self.device.area.y);
         if self.two.is_some() && !self.selection_only {
             let (a, b) = self.sides_scenes();
-            (a.off_area(w, h, made) + b.map_or(0, |b| b.off_area(w, h, made)), true)
+            let (a, b) = (a.outside_area(w, h, made), b.map_or((0, 0), |b| b.outside_area(w, h, made)));
+            (a.0 + b.0, a.1 + b.1, true)
         } else {
-            (self.job_scene().off_area(w, h, made), false)
+            let (off, partly) = self.job_scene().outside_area(w, h, made);
+            (off, partly, false)
         }
     }
 
     /// Tell the person what the job leaves out beside its work area (nothing when all of it is on it).
     pub(crate) fn note_outside(&self) {
-        let (n, several) = self.outside_objects();
-        base_ui::area_note::tell(n, several);
+        let (off, partly, several) = self.outside_objects();
+        base_ui::area_note::tell(off, partly, several);
     }
 
     /// What the job is made of: the whole drawing, or with "Selection only" the shapes that are selected now.
@@ -523,13 +526,13 @@ mod tests {
         a.touch_rev();
         assert_eq!(a.preview_program().moves.len(), on);
         assert_eq!(a.make_program().moves.len(), on);
-        base_ui::area_note::tell(0, false);
+        base_ui::area_note::tell(0, 0, false);
         a.open_preview();
         assert!(a.show_plot);
         assert_eq!(a.prog.as_ref().unwrap().moves.len(), on);
         // The person is told what was left out, with the preview and with the G-code.
-        assert_eq!(base_ui::area_note::shown(), Some(base_ui::area_note::Outside { count: 2, several: false }));
-        base_ui::area_note::tell(0, false);
+        assert_eq!(base_ui::area_note::shown(), Some(base_ui::area_note::Outside { count: 2, partly: 0, several: false }));
+        base_ui::area_note::tell(0, 0, false);
         a.preview_gcode();
         assert_eq!(base_ui::area_note::shown().map(|o| o.count), Some(2));
     }
