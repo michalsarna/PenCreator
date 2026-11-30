@@ -81,6 +81,7 @@ The preview follows the drawing as you change it. The **Toolpaths** button (gree
 * **Save G-code** in the tab writes the text, with your edits, to a file.
 * **Make again** makes it from the project again; when you have edited it, the button asks **Lose the edits?** first and a second click makes it.
 * **Analyse** shows the toolpaths of the text in the **G-code analysis** tab.
+* **Errors of the machine:** in the G-code tab the lines the machine answered with an error, in a job or in a check run (`$C`), are **red**, with the code of the error and what it means beside them. A line over the text says how many there are and which is the first; **Next error** brings them into view one after the other and **Clear the marks** takes them away until the next job. The lines are found in the text also when long moves were split or the job was started in the middle.
 * *Changed by hand* and a dot on the tab mark edits; closing such a tab asks whether to save them.
 * While it has no edits, the text is made again by itself a moment after the project is saved, the notes (**Description** tab) change, a setting of the device changes or a postprocessor is switched on or off. Edits by hand are never thrown away by this.
 

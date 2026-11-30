@@ -2640,6 +2640,26 @@ mod tests {
     }
 
     #[test]
+    fn the_lines_the_machine_answered_with_an_error_are_red_in_the_g_code_tab() {
+        let _data = DATA.lock().unwrap_or_else(|e| e.into_inner());
+        let mut a = app();
+        drawn(&mut a, 1);
+        a.preview_gcode();
+        // The job as it is sent: the text without its comments; the machine answered its first cut with error:20.
+        let sent = base_ui::link::clean_gcode(&a.gcode_texts[0].text);
+        let j = sent.iter().position(|l| l.starts_with("G1")).unwrap();
+        a.machine.job_errors.start(&sent, false);
+        a.machine.job_errors.error(j, 20);
+        let ctx = egui::Context::default();
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            egui::CentralPanel::no_frame().show(ui, |ui| a.central_panes(ui));
+        });
+        out.textures_delta.clear();
+        let line = a.gcode_texts[0].text.lines().position(|l| base_ui::link::clean_gcode(l).first() == Some(&sent[j])).unwrap();
+        assert_eq!(a.gcode_texts[0].errors(), &[(line, 20)]);
+    }
+
+    #[test]
     fn the_g_code_text_of_a_project_is_one_tab_that_asks_before_it_is_closed_with_edits() {
         use base_ui::work_panes::{Content, PaneEvent};
         let _data = DATA.lock().unwrap_or_else(|e| e.into_inner());
