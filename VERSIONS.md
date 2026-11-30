@@ -2,6 +2,10 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.1.4 (not released yet)
+
+* **The lines the machine answered with an error are red in the G-code tab** (baseCreator v3.0.8), after a job or a check run (`$C`): the code of the error and what it means beside the line, how many there are and the first one over the text, **Next error** brings them into view one after the other and **Clear the marks** takes them away until the next job.
+
 ## v1.1.3
 
 * **The animation of the preview stops when you click away from it**: a click on the drawing beside the preview, in another window of the program or in another program pauses the lasering, milling or drawing being played; the controls of the preview and the list of speeds do not.

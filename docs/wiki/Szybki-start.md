@@ -81,6 +81,7 @@ Podgląd nadąża za zmianami rysunku. Przycisk **Ścieżki** (zielony, gdy wł�
 * **Zapisz G-code** w karcie zapisuje tekst, z Twoimi zmianami, do pliku.
 * **Wygeneruj ponownie** robi go od nowa z projektu; gdy był edytowany, przycisk najpierw pyta **Stracić zmiany?**, a drugie kliknięcie go robi.
 * **Analizuj** pokazuje ścieżki tekstu w karcie **Analiza G-code**.
+* **Błędy maszyny:** w karcie G-code linie, na które maszyna odpowiedziała błędem w zadaniu lub w sprawdzeniu (`$C`), są **czerwone**, a obok stoi kod błędu i jego znaczenie. Linia nad tekstem mówi, ile ich jest i która jest pierwsza; **Następny błąd** (Next error) pokazuje je po kolei, a **Usuń zaznaczenia** (Clear the marks) chowa je do następnego zadania. Linie są odnajdywane w tekście także wtedy, gdy długie ruchy zostały podzielone albo zadanie wznowione od środka.
 * *Zmieniony ręcznie* i kropka na karcie oznaczają zmiany; zamknięcie takiej karty pyta, czy je zapisać.
 * Dopóki nie ma zmian, tekst jest robiony od nowa sam, chwilę po zapisaniu projektu, zmianie notatek (karta **Opis**), zmianie ustawienia urządzenia albo włączeniu lub wyłączeniu postprocesora. Ręczne zmiany nigdy nie są przy tym tracone.
 
