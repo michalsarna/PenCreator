@@ -1,5 +1,6 @@
 //! Devices in the program: the list on the start screen, the window that adds or changes a device, the Device tab of the
 //! editor and the camera view of the device.
+use base_ui::units_ui::UnitAfter;
 use crate::device::{self, Device, Lift, Origin, DUMMY_NAME, MAX_DEVICES};
 use crate::App;
 use base_core::machine::{GrblVersion, LinkKind, Streaming};
@@ -9,7 +10,7 @@ use base_ui::i18n::{tr, trf};
 use base_ui::theme;
 use base_ui::units_ui::{drag_len, fmt_len};
 use base_ui::widgets::centered_row;
-use base_ui::window::{delete_button, import_button, popup, save_button_enabled};
+use base_ui::window::{delete_button, import_button, popup};
 use eframe::egui::{self, Color32, RichText};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -97,10 +98,10 @@ pub(crate) fn lift_rows(ui: &mut egui::Ui, d: &mut Device, in_add_window: bool) 
     }
     let (suffix, lo, hi) = if d.pen.lift == Lift::Z { (" mm", -100.0, 200.0) } else { ("", 0.0, 1000.0) };
     ui.label(tr("Pen up"));
-    ui.add(egui::DragValue::new(&mut d.pen.up).range(lo..=hi).speed(0.5).suffix(suffix));
+    ui.add(egui::DragValue::new(&mut d.pen.up).range(lo..=hi).speed(0.5).unit(suffix));
     ui.end_row();
     ui.label(tr("Pen down"));
-    ui.add(egui::DragValue::new(&mut d.pen.down).range(lo..=hi).speed(0.5).suffix(suffix));
+    ui.add(egui::DragValue::new(&mut d.pen.down).range(lo..=hi).speed(0.5).unit(suffix));
     ui.end_row();
 }
 
@@ -396,7 +397,7 @@ impl App {
                             });
                             ui.end_row();
                             ui.label(tr("Speed of moves with the pen up"));
-                            ui.add(egui::DragValue::new(&mut d.rapid).range(1.0..=100000.0).suffix(" mm/min"));
+                            ui.add(egui::DragValue::new(&mut d.rapid).range(1.0..=100000.0).unit(" mm/min"));
                             ui.end_row();
                             base_ui::device_pages::motion_rows(ui, &mut d.motion);
                         });
@@ -430,7 +431,7 @@ impl App {
                             ui.label(tr("The pen is lifted by"));
                             lift_rows(ui, d, false);
                             ui.label(tr("Wait after the pen moves"));
-                            ui.add(egui::DragValue::new(&mut d.pen.delay_ms).range(0.0..=10000.0).suffix(" ms"));
+                            ui.add(egui::DragValue::new(&mut d.pen.delay_ms).range(0.0..=10000.0).unit(" ms"));
                             ui.end_row();
                         });
                         ui.add_space(4.0);
@@ -447,10 +448,10 @@ impl App {
                         ui.add_enabled_ui(d.pen_change.enabled, |ui| {
                             egui::Grid::new("dev_pen_change").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
                                 ui.label("X");
-                                ui.add(egui::DragValue::new(&mut d.pen_change.x).range(-10000.0..=10000.0).speed(0.5).suffix(" mm"));
+                                ui.add(egui::DragValue::new(&mut d.pen_change.x).range(-10000.0..=10000.0).speed(0.5).unit(" mm"));
                                 ui.end_row();
                                 ui.label("Y");
-                                ui.add(egui::DragValue::new(&mut d.pen_change.y).range(-10000.0..=10000.0).speed(0.5).suffix(" mm"));
+                                ui.add(egui::DragValue::new(&mut d.pen_change.y).range(-10000.0..=10000.0).speed(0.5).unit(" mm"));
                                 ui.end_row();
                                 ui.label("");
                                 ui.checkbox(&mut d.pen_change.pause, tr("Stop there (M0)"));
@@ -580,12 +581,12 @@ impl App {
                     if ui.add_enabled(!edit.draft.name.trim().is_empty() && !base_ui::camera_feed::lacks_address(&edit.draft.cameras), go).clicked() {
                         save = true;
                     }
-                    if ui.button(tr("Cancel")).clicked() {
+                    if base_ui::window::cancel_button(ui, &tr("Cancel")).clicked() {
                         cancel = true;
                     }
                     if !new {
                         ui.separator();
-                        if save_button_enabled(ui, true, &tr("Export…")).on_hover_text(tr("Save this device to a file")).clicked() {
+                        if base_ui::window::export_button(ui, &tr("Export…")).on_hover_text(tr("Save this device to a file")).clicked() {
                             export = true;
                         }
                         if confirm {

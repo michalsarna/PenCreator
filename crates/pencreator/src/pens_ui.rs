@@ -1,4 +1,5 @@
 //! The pen library window and the drawing of a mark: what a line looks like when the pen makes it.
+use base_ui::units_ui::UnitAfter;
 use crate::pens::{Cap, Pen, PenKind, PenLibrary};
 use base_ui::i18n::tr;
 use base_ui::theme;
@@ -222,9 +223,9 @@ pub fn pens_window(ctx: &egui::Context, win: &mut PensWindow, lib: &mut PenLibra
                             });
                             c
                         });
-                        changed |= row(ui, &tr("Width of the mark"), editable, |ui| ui.add(egui::DragValue::new(&mut draft.width).speed(0.05).range(0.01..=50.0).suffix(" mm")).changed());
-                        changed |= row(ui, &tr("Height of the mark"), editable, |ui| ui.add(egui::DragValue::new(&mut draft.height).speed(0.05).range(0.01..=50.0).suffix(" mm")).changed());
-                        changed |= row(ui, &tr("Turn of the tip"), editable, |ui| ui.add(egui::DragValue::new(&mut draft.angle).range(-360.0..=360.0).suffix(" °")).changed());
+                        changed |= row(ui, &tr("Width of the mark"), editable, |ui| ui.add(egui::DragValue::new(&mut draft.width).speed(0.05).range(0.01..=50.0).unit(" mm")).changed());
+                        changed |= row(ui, &tr("Height of the mark"), editable, |ui| ui.add(egui::DragValue::new(&mut draft.height).speed(0.05).range(0.01..=50.0).unit(" mm")).changed());
+                        changed |= row(ui, &tr("Turn of the tip"), editable, |ui| ui.add(egui::DragValue::new(&mut draft.angle).range(-360.0..=360.0).unit(" °")).changed());
                         changed |= row(ui, &tr("Ends of a line"), editable, |ui| {
                             let mut c = false;
                             egui::ComboBox::from_id_salt("pen_cap").selected_text(tr(draft.cap.label())).width(120.0).show_ui(ui, |ui| {
@@ -237,7 +238,7 @@ pub fn pens_window(ctx: &egui::Context, win: &mut PensWindow, lib: &mut PenLibra
                         changed |= row(ui, &tr("Ink colour"), editable, |ui| ui.color_edit_button_srgb(&mut draft.color).changed());
                         changed |= row(ui, &tr("Opacity"), editable, |ui| {
                             let mut pct = draft.opacity * 100.0;
-                            let c = ui.add(egui::DragValue::new(&mut pct).range(5.0..=100.0).suffix(" %")).changed();
+                            let c = ui.add(egui::DragValue::new(&mut pct).range(5.0..=100.0).unit(" %")).changed();
                             draft.opacity = pct / 100.0;
                             c
                         });
