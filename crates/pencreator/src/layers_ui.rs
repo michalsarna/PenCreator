@@ -1,4 +1,5 @@
 //! The Layers tab: one pen per layer.
+use base_ui::units_ui::UnitAfter;
 use crate::layers::{Draw, PictureMethod, MAX_PASSES};
 use crate::App;
 use base_ui::editor::EditorHost;
@@ -140,7 +141,7 @@ impl App {
                     changed |= drag_len(ui, units, &mut l.pen_width, 0.05, Some((0.01, 20.0))).changed();
                     ui.end_row();
                     ui.label(tr("Speed"));
-                    changed |= ui.add(egui::DragValue::new(&mut l.speed).range(1.0..=100000.0).suffix(" mm/min")).changed();
+                    changed |= ui.add(egui::DragValue::new(&mut l.speed).range(1.0..=100000.0).unit(" mm/min")).changed();
                     ui.end_row();
                     if l.draw.is_picture() {
                         ui.label(tr("Picture method"));
@@ -165,7 +166,7 @@ impl App {
                         changed |= drag_len(ui, units, &mut l.hatch_gap, 0.05, Some((0.02, 100.0))).changed();
                         ui.end_row();
                         ui.label(tr("Fill line angle"));
-                        changed |= ui.add(egui::DragValue::new(&mut l.hatch_angle).range(-360.0..=360.0).suffix(" °")).changed();
+                        changed |= ui.add(egui::DragValue::new(&mut l.hatch_angle).range(-360.0..=360.0).unit(" °")).changed();
                         ui.end_row();
                         if l.draw.fills() {
                             ui.label(tr("Crossed lines"));
