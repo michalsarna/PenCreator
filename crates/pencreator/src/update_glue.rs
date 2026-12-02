@@ -27,6 +27,8 @@ impl App {
                 base_ui::units_ui::display_units_row(ui, &mut self.ed.grid_prefs.units);
                 self.web.options_ui(ui, true);
                 ui.end_row();
+                self.web.mcp_options_ui(ui);
+                ui.end_row();
             });
             base_ui::authorship_ui::options_section(ui);
             // The typeface and size of the G-code tab, the same in every program.

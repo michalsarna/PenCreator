@@ -2,10 +2,11 @@
 
 Each release gets the next version number. Newest first.
 
-## v1.1.7 (not released yet)
+## v1.2.0 (not released yet)
 
 * **The project files keep a small picture of their drawing** (baseCreator v3.3.0): the start screen shows it beside the recent projects (and a bigger one over them), the Finder of a Mac shows it as the icon of a saved project, and on Linux the file browsers show it (the packages bring the type of the `.cre` files and a thumbnailer). A protected project keeps its picture inside the encryption.
 * **Drawing tools for an AI assistant** (baseCreator v3.3.0): `pencreator --mcp` is a server of the Model Context Protocol that Claude Desktop, Claude Code and other MCP clients start, to make and change drawings and save them as projects. Only the drawing: no tool reaches the machine, no window opens, protected projects are not opened.
+* **The MCP server can be switched off** (baseCreator v3.5.0): *Program options*, *MCP server*, under the web server. Off, `pencreator --mcp` does not start, and a server that already runs refuses every tool.
 
 ## v1.1.6
 
