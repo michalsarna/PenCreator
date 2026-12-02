@@ -44,6 +44,8 @@ extended-description = "Design shapes or import SVG and PDF, set pens as layers,
 assets = [
   ["target/release/pencreator", "usr/bin/", "755"],
   ["../../assets/pencreator.desktop", "usr/share/applications/", "644"],
+  ["../../assets/pencreator-mime.xml", "usr/share/mime/packages/pencreator.xml", "644"],
+  ["../../assets/pencreator.thumbnailer", "usr/share/thumbnailers/pencreator.thumbnailer", "644"],
   ["../../assets/icons/icon-48.png", "usr/share/icons/hicolor/48x48/apps/pencreator.png", "644"],
   ["../../assets/icons/icon-128.png", "usr/share/icons/hicolor/128x128/apps/pencreator.png", "644"],
   ["../../assets/icons/icon-256.png", "usr/share/icons/hicolor/256x256/apps/pencreator.png", "644"],
@@ -61,6 +63,8 @@ assets = [
 assets = [
   { source = "target/release/pencreator", dest = "/usr/bin/pencreator", mode = "755" },
   { source = "assets/pencreator.desktop", dest = "/usr/share/applications/pencreator.desktop", mode = "644" },
+  { source = "assets/pencreator-mime.xml", dest = "/usr/share/mime/packages/pencreator.xml", mode = "644" },
+  { source = "assets/pencreator.thumbnailer", dest = "/usr/share/thumbnailers/pencreator.thumbnailer", mode = "644" },
   { source = "assets/icons/icon-48.png", dest = "/usr/share/icons/hicolor/48x48/apps/pencreator.png", mode = "644" },
   { source = "assets/icons/icon-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/pencreator.png", mode = "644" },
   { source = "assets/icons/icon-256.png", dest = "/usr/share/icons/hicolor/256x256/apps/pencreator.png", mode = "644" },
