@@ -51,3 +51,5 @@ Claude Code: `claude mcp add pencreator -- pencreator --mcp` (with the full path
 ```json
 { "mcpServers": { "pencreator": { "command": "/path/to/pencreator", "args": ["--mcp"] } } }
 ```
+
+**Switching it off**: *Program options*, *MCP server*, under the web server (on at first). Off, `pencreator --mcp` does not start (it says why), and a server that already runs refuses every tool.

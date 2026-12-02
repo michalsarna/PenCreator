@@ -51,3 +51,5 @@ Claude Code: `claude mcp add pencreator -- pencreator --mcp` (z pełną ścieżk
 ```json
 { "mcpServers": { "pencreator": { "command": "/ścieżka/do/pencreator", "args": ["--mcp"] } } }
 ```
+
+**Wyłączanie**: *Opcje programu*, *Serwer MCP*, pod serwerem WWW (na początku włączony). Wyłączony: `pencreator --mcp` się nie uruchamia (mówi dlaczego), a serwer, który już działa, odmawia każdego narzędzia.
