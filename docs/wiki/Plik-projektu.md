@@ -10,6 +10,15 @@ Opis (karta **Opis**) jest częścią projektu; PenCreator zapisuje go też do G
 
 Projekt zrobiony w LightCreatorze lub MillCreatorze otwiera się tu z rysunkiem, opisem i domyślnymi pisakami; przy zapisie ich sekcje wracają do pliku bez zmian. Plik z nowszym formatem kontenera (lub nowszą sekcją `pen`), niż zna program, jest odrzucany z komunikatem.
 
+## Obrazek projektu
+
+Każdy zapis umieszcza w pliku mały obrazek rysunku (PNG, na początku pliku, robiony od nowa przy każdym zapisie). W projekcie chronionym hasłem jest wewnątrz szyfrowania, więc bez hasła nic z rysunku nie widać.
+
+* **Ekran startowy** pokazuje go przy każdym ostatnim projekcie; wskazanie projektu pokazuje większy, z miejscem pliku.
+* **macOS**: Finder pokazuje obrazek jako ikonę projektu zapisanego przez program.
+* **Linux**: pakiety (.deb, .rpm) przynoszą typ pliku `application/x-creator-project` i program miniatur, więc menedżery plików (Pliki, Dolphin, Thunar…) pokazują rysunek pliku `.cre`. Ręcznie: `pencreator --thumbnail projekt.cre obrazek.png [rozmiar]`.
+* **Windows**: Eksplorator pokazuje ikonę rodzaju pliku.
+
 ## Ochrona hasłem
 
 Projekt można chronić hasłami: w **Ustawieniach projektu…** LightCreatora, MillCreatora i PenCreatora oraz w **Plik → Ustawienia strony…** BaseCreatora, w części **Ochrona**.

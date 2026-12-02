@@ -8,6 +8,15 @@ The `pen` section holds the 64 layers (name, colour, shown and drawn, the drawin
 
 The description (the **Description** tab) is part of the project; PenCreator also writes it into the G-code as `(Note: …)` lines. A project that has a file is saved to it by itself about 20 seconds after a change (see [Settings and Files](Settings-and-Files)). A project made in LightCreator or MillCreator opens here with its drawing and description and the default pens; when you save it, their sections are written back as they were. A file with a newer container format (or a newer `pen` section) than the program knows is refused with a message.
 
+## The picture of the project
+
+Every save puts a small picture of the drawing into the file (a PNG, first in the file, made again at each save). In a protected project it is inside the encryption, so nothing of the drawing is seen without a password.
+
+* **The start screen** shows it beside every recent project; pointing at a project shows a bigger one, with the place of the file.
+* **macOS**: the Finder shows the picture as the icon of a project the program saved.
+* **Linux**: the packages (.deb, .rpm) bring the type of file `application/x-creator-project` and a thumbnailer, so the file browsers (Files, Dolphin, Thunar…) show the drawing of a `.cre`. By hand: `pencreator --thumbnail project.cre picture.png [size]`.
+* **Windows**: the Explorer shows the icon of the kind of file.
+
 ## Password protection
 
 A project can be protected with passwords: in **Project setup…** of LightCreator, MillCreator and PenCreator, and in **File → Page setup…** of BaseCreator, part **Protection**.
