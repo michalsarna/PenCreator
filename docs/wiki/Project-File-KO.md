@@ -10,6 +10,15 @@ PenCreator는 **`.cre`**로 저장합니다. LightCreator와 MillCreator도 쓰�
 
 설명(**설명**(Description) 탭)은 프로젝트의 일부이며, PenCreator는 이를 G-code에도 `(Note: …)` 줄로 씁니다. 파일이 있는 프로젝트는 변경 후 약 20초 뒤 그 파일에 자동으로 저장됩니다([설정과 파일](Settings-and-Files-KO) 참조). LightCreator나 MillCreator에서 만든 프로젝트는 여기서 도면, 설명, 기본 펜과 함께 열리며, 저장하면 그 프로그램들의 섹션은 원래대로 다시 기록됩니다. 프로그램이 아는 것보다 새로운 컨테이너 형식(또는 새로운 `pen` 섹션)의 파일은 메시지와 함께 거부됩니다.
 
+## 프로젝트 그림
+
+저장할 때마다 파일에 도면의 작은 그림을 넣습니다(PNG, 파일 맨 앞, 저장할 때마다 새로 만듦). 보호된 프로젝트에서는 암호화 안에 들어 있으므로 비밀번호 없이는 도면의 어떤 부분도 보이지 않습니다.
+
+* **시작 화면**은 최근 프로젝트마다 옆에 그림을 보여 주고, 프로젝트를 가리키면 파일 위치와 함께 더 큰 그림을 보여 줍니다.
+* **macOS**: Finder가 프로그램이 저장한 프로젝트의 아이콘으로 그림을 보여 줍니다.
+* **Linux**: 패키지(.deb, .rpm)에 파일 형식 `application/x-creator-project`와 썸네일러가 들어 있어 파일 관리자(Files, Dolphin, Thunar…)가 `.cre`의 도면을 보여 줍니다. 직접 실행: `pencreator --thumbnail project.cre picture.png [size]`.
+* **Windows**: 탐색기는 파일 형식의 아이콘을 보여 줍니다.
+
 ## 비밀번호 보호
 
 > ⚠️ 이 절은 영어판을 기계 번역한 것입니다.
