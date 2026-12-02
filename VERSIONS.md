@@ -2,6 +2,10 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.2.1
+
+* **A project file shows the icon of the program that created it** (baseCreator v3.5.3): the Finder of a Mac and the file browsers of Linux (the thumbnailer, `pencreator --thumbnail`) show a `.cre` with the icon of LightCreator, MillCreator, PenCreator or BaseCreator, the creator of the project, in place of the picture of its drawing. The picture stays in the file for the start screen. A protected project keeps the icon of the kind of file.
+
 ## v1.2.0
 
 * **The project files keep a small picture of their drawing** (baseCreator v3.3.0): the start screen shows it beside the recent projects (and a bigger one over them), the Finder of a Mac shows it as the icon of a saved project, and on Linux the file browsers show it (the packages bring the type of the `.cre` files and a thumbnailer). A protected project keeps its picture inside the encryption.
