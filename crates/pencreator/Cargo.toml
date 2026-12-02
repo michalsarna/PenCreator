@@ -6,8 +6,8 @@ license.workspace = true
 description = "PenCreator: open-source pen plotter software: devices, pens as layers, fill lines, plot preview and G-code"
 
 [dependencies]
-base-core = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.1.1" }
-base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.1.1" }
+base-core = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.4.0" }
+base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.4.0" }
 eframe = { version = "0.37", default-features = false, features = ["clipboard", "default_fonts", "glow", "x11", "wayland", "persistence", "links"] }
 rfd = "0.18"
 serde = { version = "1", features = ["derive"] }
@@ -44,6 +44,8 @@ extended-description = "Design shapes or import SVG and PDF, set pens as layers,
 assets = [
   ["target/release/pencreator", "usr/bin/", "755"],
   ["../../assets/pencreator.desktop", "usr/share/applications/", "644"],
+  ["../../assets/pencreator-mime.xml", "usr/share/mime/packages/pencreator.xml", "644"],
+  ["../../assets/pencreator.thumbnailer", "usr/share/thumbnailers/pencreator.thumbnailer", "644"],
   ["../../assets/icons/icon-48.png", "usr/share/icons/hicolor/48x48/apps/pencreator.png", "644"],
   ["../../assets/icons/icon-128.png", "usr/share/icons/hicolor/128x128/apps/pencreator.png", "644"],
   ["../../assets/icons/icon-256.png", "usr/share/icons/hicolor/256x256/apps/pencreator.png", "644"],
@@ -61,6 +63,8 @@ assets = [
 assets = [
   { source = "target/release/pencreator", dest = "/usr/bin/pencreator", mode = "755" },
   { source = "assets/pencreator.desktop", dest = "/usr/share/applications/pencreator.desktop", mode = "644" },
+  { source = "assets/pencreator-mime.xml", dest = "/usr/share/mime/packages/pencreator.xml", mode = "644" },
+  { source = "assets/pencreator.thumbnailer", dest = "/usr/share/thumbnailers/pencreator.thumbnailer", mode = "644" },
   { source = "assets/icons/icon-48.png", dest = "/usr/share/icons/hicolor/48x48/apps/pencreator.png", mode = "644" },
   { source = "assets/icons/icon-128.png", dest = "/usr/share/icons/hicolor/128x128/apps/pencreator.png", mode = "644" },
   { source = "assets/icons/icon-256.png", dest = "/usr/share/icons/hicolor/256x256/apps/pencreator.png", mode = "644" },
@@ -82,4 +86,4 @@ assets = [
 # Renders the UI headlessly to PNG for the README screenshots (see src/screenshots.rs).
 egui_kittest = { version = "0.37", features = ["wgpu"] }
 # The harness of the tests against the GRBL simulator (src/grbl_sim_tests.rs).
-base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.1.1", features = ["sim-tests", "tool-checks"] }
+base-ui = { git = "https://github.com/michalsarna/baseCreator", tag = "v3.4.0", features = ["sim-tests", "tool-checks"] }

@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=pencreator
+Exec=pencreator --thumbnail %i %o %s
+MimeType=application/x-creator-project;
