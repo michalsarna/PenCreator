@@ -146,7 +146,7 @@ Wszystkie są opisane na stronie [Sterowanie maszyną](Sterowanie-maszyna).
 | Pozycja | Co robi |
 |---|---|
 | **Opcje widoku…** | Siatka, kolory obszaru roboczego, grubość linii, **Pokaż nazwy warstw**, **Podgląd G-code po zapisaniu**, **Pokaż nazwy zmiennych**, rozmiar czcionki i kolory **konsoli G-code**. |
-| **Opcje programu…** | **Szukaj nowszej wersji przy uruchamianiu programu** (domyślnie włączone).; **Automatyczny zapis**: zapisuj pracę automatycznie (plik z nazwą na miejscu, bez nazwy do pliku odzyskiwania) i jak często (od 10 s do godziny, na początek 2 min). **Serwer MCP**: pozwól asystentom AI rysować programem (zobacz [Serwer WWW i API](Serwer-WWW-i-API)). |
+| **Opcje programu…** | **Szukaj nowszej wersji przy uruchamianiu programu** (domyślnie włączone).; **Automatyczny zapis**: zapisuj pracę automatycznie (plik z nazwą na miejscu, bez nazwy do pliku odzyskiwania) i jak często (od 10 s do godziny, na początek 2 min). **Serwer MCP**: pozwól asystentom AI rysować programem (zobacz [Serwer WWW i API](Serwer-WWW-i-API)). **Ustawienia projektu**: pokazuj okno ustawień projektu dla nowego projektu (domyślnie włączone; wyłączone — nowy projekt zaczyna się na obszarze roboczym maszyny, tak jak po **Pomiń**). |
 | **Wtyczki…** | Instalowanie, włączanie i usuwanie wtyczek. Zobacz [Wtyczki](Wtyczki). |
 | **Język** | 38 języków; wybór jest zapamiętywany. |
 | **Schemat kolorów** | 18 schematów kolorów (i świąteczny w okolicy niektórych świąt). |

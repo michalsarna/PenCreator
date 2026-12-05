@@ -139,7 +139,12 @@ impl App {
 
     pub(crate) fn setup_window(&mut self, ctx: &egui::Context) {
         let units = base_ui::editor::EditorHost::units(self);
-        match base_ui::project_setup::window(ctx, &mut self.setup, units, kind()) {
+        let answer = base_ui::project_setup::window(ctx, &mut self.setup, units, kind());
+        if answer.is_some() {
+            // Don't show again: new projects start without the window from now on.
+            base_ui::project_setup::keep_choice(&self.setup, &mut self.ed.grid_prefs.setup_on_new);
+        }
+        match answer {
             Some(Answer::Apply) => {
                 // The passwords first (the window checked them); a change makes the project need saving.
                 let change = self.setup.protect.take_change();
@@ -156,8 +161,13 @@ impl App {
         }
     }
 
-    /// The window of a new project: Skip (or closing it) leaves the project as the program starts one.
+    /// The window of a new project: Skip (or closing it) leaves the project as the program starts one. Switched off (Don't show
+    /// again, or Program options) the project is left so at once.
     pub(crate) fn open_start_setup(&mut self) {
+        if !self.ed.grid_prefs.setup_on_new {
+            self.skip_start_setup();
+            return;
+        }
         self.open_setup();
         self.setup.start = true;
     }
@@ -568,5 +578,15 @@ mod tests {
         assert!(a.ed.view.need_fit);
         a.open_setup();
         assert!(!a.setup.start);
+        // Switched off (Don't show again, Program options): a new project starts at once as Skip leaves it, without the window.
+        a.setup.sides = base_ui::project_setup::Sides::Two;
+        a.apply_setup();
+        a.setup.open = false;
+        a.ed.grid_prefs.setup_on_new = false;
+        a.open_start_setup();
+        assert!(!a.setup.open, "no window");
+        assert!(a.two.is_none() && a.piece.is_none());
+        a.open_setup();
+        assert!(a.setup.open, "the menu still opens it");
     }
 }

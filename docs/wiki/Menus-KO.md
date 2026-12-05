@@ -148,7 +148,7 @@
 | 항목 | 기능 |
 |---|---|
 | **보기 옵션…**(View options…) | 격자, 작업 영역의 색, 선 굵기, **레이어 이름 표시**(Show layer names), **저장 후 G-code 미리 보기**(Preview G-code after saving), **변수 이름 표시**(Show variable names), **G-code 콘솔**(G-code console)의 글꼴 크기와 색. |
-| **프로그램 옵션…**(Program options…) | **프로그램 시작 시 새 버전 확인**(Look for a newer version when the program starts)(기본값 켜짐). **자동 저장**(Auto-save): 작업을 자동으로 저장(이름이 있는 파일은 그 자리에, 이름이 없는 파일은 복구 파일로)하며 그 간격(10초에서 1시간, 처음에는 2분). |
+| **프로그램 옵션…**(Program options…) | **프로그램 시작 시 새 버전 확인**(Look for a newer version when the program starts)(기본값 켜짐). **자동 저장**(Auto-save): 작업을 자동으로 저장(이름이 있는 파일은 그 자리에, 이름이 없는 파일은 복구 파일로)하며 그 간격(10초에서 1시간, 처음에는 2분). **프로젝트 설정**(Project setup): 새 프로젝트에 프로젝트 설정 창 표시(기본값 켜짐. 끄면 새 프로젝트가 **건너뛰기**처럼 기계의 작업 영역에서 시작). |
 | **플러그인…**(Plugins…) | 플러그인을 설치, 전환, 제거합니다. [플러그인](Plugins-KO)을 참조하십시오. |
 | **언어**(Language) | 38개 언어. 선택은 유지됩니다. |
 | **색 구성표**(Colour scheme) | 18가지 색 구성표(일부 명절 무렵에는 축제 구성표도). |

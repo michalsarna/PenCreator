@@ -148,7 +148,7 @@
 | 菜单项 | 作用 |
 |---|---|
 | **视图选项…**（View options…） | 网格、工作区的颜色、线条粗细、**显示图层名称**（Show layer names）、**保存后预览 G-code**（Preview G-code after saving）、**显示变量名**（Show variable names）、**G-code 控制台**（G-code console）的字体大小和颜色。 |
-| **程序选项…**（Program options…） | **程序启动时检查新版本**（Look for a newer version when the program starts）（默认开启）；**自动保存**（Auto-save）：自动保存工作（有名称的文件保存到原处，没有名称的保存到恢复文件），以及保存频率（10 秒到一小时，初始为 2 分钟）。 |
+| **程序选项…**（Program options…） | **程序启动时检查新版本**（Look for a newer version when the program starts）（默认开启）；**自动保存**（Auto-save）：自动保存工作（有名称的文件保存到原处，没有名称的保存到恢复文件），以及保存频率（10 秒到一小时，初始为 2 分钟）。 **项目设置**（Project setup）：新建项目时显示项目设置窗口（默认开启；关闭时新项目从机器的工作区域开始，与 **跳过** 相同）。 |
 | **插件…**（Plugins…） | 安装、启用/停用和删除插件。参见[插件](Plugins-ZH)。 |
 | **语言**（Language） | 38 种语言；选择会被保存。 |
 | **配色方案**（Colour scheme） | 18 种配色方案（某些节日前后还有一种节日方案）。 |
