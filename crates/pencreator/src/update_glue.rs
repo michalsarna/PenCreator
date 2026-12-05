@@ -12,7 +12,7 @@ impl App {
     pub(crate) fn program_options_window(&mut self, ctx: &egui::Context) {
         let mut open = self.show_program_options;
         // Cancel gives back the options as they were when the window opened.
-        let now = (self.check_updates, self.autosave_opts, self.ed.grid_prefs.units, self.ed.grid_prefs.setup_on_new);
+        let now = (self.check_updates, self.autosave_opts, self.ed.grid_prefs.units, self.ed.grid_prefs.setup_on_new, self.ed.grid_prefs.other_program_note);
         let end = base_ui::options_ui::window(ctx, "program_options", [460.0, 520.0], &mut open, now, |ui| {
             use base_ui::widgets::{options_grid, options_line};
             options_grid(ui, "program_options_updates", |ui| {
@@ -26,6 +26,7 @@ impl App {
             options_grid(ui, "program_options", |ui| {
                 base_ui::units_ui::display_units_row(ui, &mut self.ed.grid_prefs.units);
                 base_ui::project_setup::options_row(ui, &mut self.ed.grid_prefs.setup_on_new);
+                base_ui::other_program::options_row(ui, &mut self.ed.grid_prefs.other_program_note);
                 self.web.options_ui(ui, true);
                 ui.end_row();
                 self.web.mcp_options_ui(ui);
@@ -35,11 +36,12 @@ impl App {
             // The typeface and size of the G-code tab, the same in every program.
             base_ui::gcode_text_ui::options_section(ui);
         });
-        if let base_ui::options_ui::OptionsEnd::Cancelled((check_updates, autosave_opts, units, setup_on_new)) = end {
+        if let base_ui::options_ui::OptionsEnd::Cancelled((check_updates, autosave_opts, units, setup_on_new, other_program_note)) = end {
             self.check_updates = check_updates;
             self.autosave_opts = autosave_opts;
             self.ed.grid_prefs.units = units;
             self.ed.grid_prefs.setup_on_new = setup_on_new;
+            self.ed.grid_prefs.other_program_note = other_program_note;
         }
         self.show_program_options = open;
     }
