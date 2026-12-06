@@ -75,6 +75,8 @@ Every open drawing, the **Preview**, the G-code of a project as text (**Preview 
 
 ## View options
 
+**Numbers of the work area:** the rulers, the grid (and snapping to it), the pointer position in the status bar and **X** and **Y** in Properties count from the zero of the machine, as the G-code does. With the zero at the front left, 0 is at the bottom left of the work area and Y grows up; with the zero at another corner the numbers count from that corner, as the machine does. **X** and **Y** of a selection are its corner nearest to the zero (the bottom left when Y grows up).
+
 **Settings → View options…** has the main and the secondary grid, the colours of the work area and of the space around it, the line thickness, and:
 
 * **Show layer names** (off by default): the row of layers under the work area writes the name of a layer that has shapes beside its colour (long names are cut, the whole one is in the tip; the row scrolls sideways when it is full).

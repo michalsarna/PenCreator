@@ -2,6 +2,11 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.2.5
+
+* **The work area counts from the zero of the plotter** (baseCreator v3.5.8, v3.5.9): the rulers, the grid (and snapping to it), the pointer position in the status bar and X and Y in Properties count as the G-code does. With the zero at the front left, 0 is at the bottom left of the work area and Y grows up; with the zero at another corner the numbers to the left of it or below it are negative. X and Y in Properties are the corner of the selection nearest to the zero.
+* **Trace outline and Outline frame**, yellow, in the Control tab, as in LightCreator: *Trace outline* moves the pen once round the outline of the drawing (a rubber band round it), *Outline frame* round its box; *From line…* is under them. START, which is greyed out while a job runs, now says why in its tip.
+
 ## v1.2.4
 
 * **Program options open at the size that shows all their content** (baseCreator v3.5.7), within the screen, and no longer grow after they opened; a line now stands between the options of projects and the web server.
