@@ -1596,6 +1596,10 @@ impl EditorHost for App {
     fn work_size(&self) -> (f64, f64) {
         self.work_size_mm()
     }
+    /// The rulers, the grid and X and Y count as the G-code does: from the zero of the plotter.
+    fn work_axes(&self) -> base_ui::editor::WorkAxes {
+        base_ui::editor::WorkAxes::from_machine(|p| crate::plot::machine_xy(&self.device, p.x, self.device.area.y - p.y))
+    }
     /// The units of the program (Settings → Program options), or those of the device.
     fn units(&self) -> Units {
         self.ed.grid_prefs.display_units(self.device.units)

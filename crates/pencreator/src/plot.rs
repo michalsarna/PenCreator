@@ -803,6 +803,28 @@ pub fn frame_gcode(b: [f64; 4], dev: &Device) -> String {
     g
 }
 
+/// G-code that takes the pen once round the outline of the drawing (a rubber band round its lines, the convex hull), lifted. The
+/// points are in the coordinates of the work area (y up). Empty when there are fewer than three corners.
+pub fn frame_hull_gcode(points: &[(f64, f64)], dev: &Device) -> String {
+    let hull = base_core::hull::convex_hull(points);
+    if hull.len() < 3 {
+        return String::new();
+    }
+    let feed = dev.rapid.clamp(100.0, 6000.0);
+    let (x0, y0) = machine_xy(dev, hull[0].0, hull[0].1);
+    let mut g = String::from("G21 G90\n");
+    pen_move(&mut g, dev, false);
+    g.push_str(&format!("G0 X{} Y{}\n", num(x0), num(y0)));
+    for q in hull.iter().skip(1).chain(std::iter::once(&hull[0])) {
+        let (x, y) = machine_xy(dev, q.0, q.1);
+        g.push_str(&format!("G1 X{} Y{} F{}\n", num(x), num(y), num(feed)));
+    }
+    if dev.pen.lift == Lift::Servo {
+        g.push_str("M5\n");
+    }
+    g
+}
+
 /// The G-code (GRBL) for the program. The pen goes up and down with the Z axis or with a servo on the spindle output;
 /// when the next layer needs another pen the program stops with M0 so that it can be changed.
 #[cfg(test)]

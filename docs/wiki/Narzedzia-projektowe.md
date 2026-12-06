@@ -75,6 +75,8 @@ Każdy otwarty rysunek, **Podgląd**, G-code projektu jako tekst (**Podgląd G-c
 
 ## Opcje widoku
 
+**Liczby obszaru roboczego:** linijki, siatka (i przyciąganie do niej), położenie wskaźnika na pasku stanu oraz **X** i **Y** we Właściwościach liczą od zera maszyny, tak jak G-code. Przy zerze z przodu po lewej 0 jest w lewym dolnym rogu obszaru roboczego, a Y rośnie w górę; przy zerze w innym rogu liczby idą od tego rogu, tak jak liczy maszyna. **X** i **Y** zaznaczenia to jego róg najbliższy zera (lewy dolny, gdy Y rośnie w górę).
+
 **Ustawienia → Opcje widoku…** ma siatkę główną i pomocniczą, kolory obszaru roboczego i przestrzeni wokół niego, grubość linii oraz:
 
 * **Pokaż nazwy warstw** (domyślnie wyłączone): rząd warstw pod obszarem roboczym pisze nazwę warstwy z kształtami obok jej koloru (długie nazwy są skracane, pełna jest w podpowiedzi; rząd przewija się w bok, gdy brakuje miejsca).
