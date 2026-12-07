@@ -20,6 +20,7 @@ Set the link in **Machine → Device settings…**, page **Connection** (**Seria
 
 ## Running a job
 
+* **TEST** (blue, beside START; GRBL only): the job goes to the controller in its check mode (`$C`). Nothing moves and the spindle, laser or pen stays off; the lines the controller does not take are reported, as with **Machine → Check the program**. The preview opens and goes on as the controller answers the lines, so it runs at the pace of the controller (much faster than the real job, which follows the feed rates). Moving the slider or pressing Play leaves the preview to you. No job follows the test.
 * **Trace outline** and **Outline frame** (yellow, under START and STOP, as in LightCreator): **Trace outline** goes once round the outline of the drawing (a rubber band round its lines, the convex hull), **Outline frame** round its box, with the pen lifted. **From line…** is under them.
 * **Start** streams the whole job; **From line…** (also in the menu *Machine*) starts at a line of the program: the machine is first brought into the state the program has there (units, coordinate system, pen, feed, position), at the safe height, and the rest follows. It refuses when it cannot work that out (for example after `G53` or `G92`).
 * **Check the program** (menu *Machine*, or *Check the program before every run* on the page **Jogging**): the controller goes through the program in check mode (`$C`). Nothing moves, and the lines it does not understand are reported with their line number. With the option on, the real job starts only when the check found nothing.
