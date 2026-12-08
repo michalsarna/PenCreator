@@ -663,7 +663,7 @@ mod tests {
         a.scene.add(0, Kind::Rect { w: 30.0, h: 30.0 }, Xf::translate(20.0, 20.0));
         a.touch_rev();
         a.open_preview();
-        let mut fills = |a: &mut App| {
+        let fills = |a: &mut App| {
             let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
                 a.preview_window(ui.ctx());
                 egui::CentralPanel::no_frame().show(ui, |ui| a.preview_work_panel(ui));
