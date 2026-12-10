@@ -222,6 +222,8 @@ impl App {
         let section = self.kept.section::<serde_json::Value>(MOCKUP_SECTION).ok().flatten();
         let host = base_ui::mockup_ui::MockupHost { app: "pencreator", slot: self.slot, registry: &self.plugins.registry, scene: &self.scene, revision: self.rev, layer_shown: &shown, units, area };
         if let Some(v) = base_ui::mockup_ui::show(ui, tab, &host, section.as_ref()) {
+            // A step of its own for Undo: the history keeps the placing with the drawing.
+            base_ui::editor::EditorHost::checkpoint(self);
             self.kept.set_section(MOCKUP_SECTION, &v);
             self.touch_rev();
         }

@@ -75,7 +75,7 @@ One drawing is the **active** one: the tools, the menus and the keys work on it.
 * The left column has the choices of the plugin (garment, size XXS–XXXL, front pocket, zip, front and back or one side, sleeves, hood, sizes), the **Colour of the product** and the **Colour of the objects** (by default black on a light product, white on a dark one).
 * **Drag** an object of the drawing where it goes, also onto another piece (front, back, sleeve, hood); a corner resizes it. A click on an object shows its piece, position, scale, size, rotation and colour in the left column: **Real size** gives it the size it has in the drawing, **Centre** puts it in the middle of the piece, and it can have a colour of its own. The wheel zooms, a drag on the background moves the picture, a double click fits it.
 * **Show the print areas** draws the usual print areas; an object that sticks out of its piece is marked.
-* Where the objects are is saved with the project. The tab belongs to the drawing it was opened for.
+* Where the objects are is saved with the project (one undo step for each move). The tab belongs to the drawing it was opened for.
 
 
 ## A tab in a window of its own

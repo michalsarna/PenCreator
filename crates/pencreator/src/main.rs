@@ -94,16 +94,23 @@ fn read_scene(data: &[u8]) -> Result<Scene, String> {
     base_core::svg::read_scene(data)
 }
 
-/// Undo and redo of whole scenes.
+/// One state for undo and redo: the drawing and where its objects go on the product preview (kept in the project, not in the scene).
+#[derive(Clone)]
+struct Step {
+    scene: Scene,
+    mockup: Option<serde_json::Value>,
+}
+
+/// Undo and redo of whole scenes (with the placing of the product preview).
 #[derive(Default)]
 struct History {
-    undo: Vec<Scene>,
-    redo: Vec<Scene>,
+    undo: Vec<Step>,
+    redo: Vec<Step>,
 }
 
 impl History {
     /// Remember `before`, the state before a change.
-    fn push(&mut self, before: Scene) {
+    fn push(&mut self, before: Step) {
         self.undo.push(before);
         if self.undo.len() > UNDO_STEPS {
             self.undo.remove(0);
@@ -111,14 +118,14 @@ impl History {
         self.redo.clear();
     }
     /// The state to go back to, given the current one (which becomes the redo state).
-    fn back(&mut self, now: &Scene) -> Option<Scene> {
+    fn back(&mut self, now: Step) -> Option<Step> {
         let s = self.undo.pop()?;
-        self.redo.push(now.clone());
+        self.redo.push(now);
         Some(s)
     }
-    fn forward(&mut self, now: &Scene) -> Option<Scene> {
+    fn forward(&mut self, now: Step) -> Option<Step> {
         let s = self.redo.pop()?;
-        self.undo.push(now.clone());
+        self.undo.push(now);
         Some(s)
     }
 }
@@ -908,6 +915,20 @@ impl App {
         (self.device.area.x, self.device.area.y)
     }
 
+    /// The state of now for the history: the drawing and the placing of the product preview.
+    fn step(&self) -> Step {
+        Step { scene: self.scene.clone(), mockup: self.kept.section::<serde_json::Value>(base_ui::mockup_ui::MOCKUP_SECTION).ok().flatten() }
+    }
+
+    /// Go back (or forward) to a state of the history.
+    fn restore(&mut self, s: Step) {
+        self.scene = s.scene;
+        match s.mockup {
+            Some(v) => self.kept.set_section(base_ui::mockup_ui::MOCKUP_SECTION, &v),
+            None => self.kept.remove_section(base_ui::mockup_ui::MOCKUP_SECTION),
+        }
+    }
+
     /// Something in the project changed: the plot is out of date.
     fn touch_rev(&mut self) {
         self.rev += 1;
@@ -918,8 +939,9 @@ impl App {
         if base_ui::editor::photo_edit::take_undo(self, false) {
             return;
         }
-        if let Some(s) = self.history.back(&self.scene) {
-            self.scene = s;
+        let now = self.step();
+        if let Some(s) = self.history.back(now) {
+            self.restore(s);
             self.touch_rev();
             self.forget_missing();
         }
@@ -930,8 +952,9 @@ impl App {
         if base_ui::editor::photo_edit::take_undo(self, true) {
             return;
         }
-        if let Some(s) = self.history.forward(&self.scene) {
-            self.scene = s;
+        let now = self.step();
+        if let Some(s) = self.history.forward(now) {
+            self.restore(s);
             self.touch_rev();
             self.forget_missing();
         }
@@ -1550,7 +1573,7 @@ impl EditorHost for App {
         self.layers.get(layer).is_none_or(|l| l.visible)
     }
     fn checkpoint(&mut self) {
-        let before = self.scene.clone();
+        let before = self.step();
         self.history.push(before);
     }
     fn touch(&mut self) {
@@ -2358,8 +2381,9 @@ mod tests {
         let b = a.scene.shapes.last().unwrap().bounds().unwrap();
         assert!((b.min.y - (h - 25.0)).abs() < 1e-9 && (b.min.x - 35.0).abs() < 1e-9, "{b:?}");
         assert!(a.status.starts_with("Imported"), "{}", a.status);
-        let now = a.scene.clone();
-        a.scene = a.history.back(&now).unwrap();
+        let now = a.step();
+        let s = a.history.back(now).unwrap();
+        a.restore(s);
         assert_eq!(a.scene.shapes.len(), before);
         std::fs::remove_dir_all(dir).ok();
     }
@@ -2712,7 +2736,30 @@ mod tests {
         st.objects.insert(format!("s{id}"), base_core::mockup::Placed { panel: "front".into(), dx: 12.0, dy: -3.0, scale: 2.0, angle: 15.0, colour: None });
         a.kept.set_section(MOCKUP_SECTION, &st);
         let p = a.to_project();
-        assert_eq!(p.section::<base_core::mockup::MockupState>(MOCKUP_SECTION).unwrap(), Some(st));
+        assert_eq!(p.section::<base_core::mockup::MockupState>(MOCKUP_SECTION).unwrap(), Some(st.clone()));
+        // Moving an object is one step of Undo (as the tab does it: a checkpoint, then the new section), and Redo puts it back.
+        let mut moved = st.clone();
+        moved.objects.get_mut(&format!("s{id}")).unwrap().dx = 40.0;
+        let shapes = a.scene.shapes.len();
+        a.checkpoint();
+        a.kept.set_section(MOCKUP_SECTION, &moved);
+        let placed = |a: &App| a.kept.section::<base_core::mockup::MockupState>(MOCKUP_SECTION).unwrap();
+        App::undo(&mut a);
+        assert_eq!(placed(&a), Some(st.clone()), "undo takes the object back");
+        assert_eq!(a.scene.shapes.len(), shapes, "the drawing stays as it was");
+        App::redo(&mut a);
+        assert_eq!(placed(&a), Some(moved));
+        // Undo back to before the first placing: no section at all, the tab starts again from the plugin.
+        a.history = History::default();
+        a.kept.remove_section(MOCKUP_SECTION);
+        a.checkpoint();
+        a.kept.set_section(MOCKUP_SECTION, &st);
+        App::undo(&mut a);
+        assert_eq!(placed(&a), None);
+        frame(&mut a);
+        assert!(a.kept.section::<serde_json::Value>(MOCKUP_SECTION).unwrap().is_none(), "showing the tab again does not write it back");
+        App::redo(&mut a);
+        assert_eq!(placed(&a), Some(st));
         frame(&mut a);
         a.pane_event(PaneEvent::Close(TAB));
         frame(&mut a);
