@@ -109,6 +109,7 @@ Większość pozycji działa na zaznaczonych kształtach; te same polecenia są 
 | **Pokaż strefy zakazane** (Show no-go zones) | | Rysuje na czerwono strefy zakazane urządzenia; wyszarzona, gdy urządzenie ich nie ma. |
 | **Podgląd** (Preview) | | Pokazuje albo chowa podgląd, jak przycisk **Podgląd…**. |
 | **Podgląd G-code** (Preview G-code) | | G-code zadania w karcie, jak przycisk **Podgląd G-code**. |
+| **Podgląd na produkcie…** (Product preview…) | | Rysunek na koszulce, bluzie lub bluzie z kapturem, na osobnej karcie (z wtyczką podglądu na produkcie, np. **Koszulki i bluzy** z **Ustawienia → Wtyczki… → Oficjalne wtyczki**): kolor produktu i obiektów, rozmiar XXS–XXXL, przód i tył, rękawy i kaptur, wymiary; przeciągnij obiekty na części. Ich położenie zapisuje się z projektem. Zobacz [Panele i karty](Panele-i-karty#podgląd-na-produkcie). |
 | **Nakładka z…** | | Zdjęcie albo obraz na żywo z kamery pod rysunkiem, ustawiane czterema narożnikami albo punktami odniesienia. Zapisywana w projekcie. |
 
 ## Maszyna

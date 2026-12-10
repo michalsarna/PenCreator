@@ -109,6 +109,7 @@ Most entries work on the selected shapes; the same commands are in the right-cli
 | **Show no-go zones** | | Draws the no-go zones of the device in red; greyed out when the device has none. |
 | **Preview** | | Shows or hides the preview, as the **Preview…** button. |
 | **Preview G-code** | | The G-code of the job in a tab, as the **Preview G-code** button. |
+| **Product preview…** | | The drawing on a T-shirt, a sweatshirt or a hoodie, in a tab of its own (with a plugin of product previews, e.g. **T-shirts and hoodies** from **Settings → Plugins… → Official plugins**): colour of the product and of the objects, size XXS–XXXL, front and back, sleeves and hood, the sizes; drag the objects onto the pieces. Where they are is saved with the project. See [Panes and Tabs](Panes-and-Tabs#product-preview). |
 | **Overlay from…** | | A photo or the live picture of the camera under the drawing, aligned by its four corners or by reference points. Saved with the project. |
 
 ## Machine

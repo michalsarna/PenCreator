@@ -67,6 +67,8 @@ pub enum Act {
     /// The device settings, on their page of the no-go zones.
     ZoneSettings,
     PreviewGcode,
+    /// The tab with the drawing on a product of a plugin (View menu).
+    ProductPreview,
     LayerPresets,
 }
 
@@ -115,7 +117,7 @@ pub fn menus() -> Menus<Act> {
         output_extra: vec![Item(Act::Print, "Print…", key("CmdOrCtrl+P", "Ctrl+P"))],
         view_extra: [overlay_entries(Act::ToggleOverlay, Act::Std(StdAct::BackgroundPicture)), vec![Item(Act::ToggleZones, "Show no-go zones", None)],
             // What the buttons of the main window show: the preview and the G-code.
-            vec![Sep, Item(Act::TogglePreview, "Preview", None), Item(Act::PreviewGcode, "Preview G-code", None)],
+            vec![Sep, Item(Act::TogglePreview, "Preview", None), Item(Act::PreviewGcode, "Preview G-code", None), Item(Act::ProductPreview, base_ui::mockup_ui::MENU, None)],
         ]
         .concat(),
         background: false,
@@ -155,9 +157,9 @@ mod tests {
         let titles: Vec<&str> = m.iter().map(|(t, _)| *t).collect();
         assert_eq!(&titles[..6], ["File", "Edit", "Insert", "Arrange", "View", "Machine"]);
         assert_eq!(&titles[7..], ["Settings", "Help"]);
-        // View ends with the preview and the G-code, as the buttons of the main window.
+        // View ends with the preview and the G-code, as the buttons of the main window, then the product preview (as in LightCreator).
         let view = &m.iter().find(|(t, _)| *t == "View").unwrap().1;
         let items: Vec<Act> = view.iter().filter_map(|e| match e { Entry::Item(a, ..) => Some(*a), _ => None }).collect();
-        assert_eq!(items.iter().rev().take(2).copied().collect::<Vec<_>>(), [Act::PreviewGcode, Act::TogglePreview]);
+        assert_eq!(items.iter().rev().take(3).copied().collect::<Vec<_>>(), [Act::ProductPreview, Act::PreviewGcode, Act::TogglePreview]);
     }
 }

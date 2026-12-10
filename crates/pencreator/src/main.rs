@@ -170,6 +170,7 @@ pub fn act_icon(a: Act) -> Option<&'static str> {
         Act::ProjectSetup => Some("sliders-horizontal"),
         Act::ZoneSettings => Some("ban"),
         Act::PreviewGcode => Some("file-code"),
+        Act::ProductPreview => Some("shirt"),
         Act::LayerPresets => Some("layers"),
         Act::SetLang(_) | Act::SetScheme(_) => None,
     }
@@ -382,6 +383,8 @@ struct App {
     post_note: Option<String>,
     /// The G-code file shown in place of the work area (File > View G-code file…).
     gcode_view: Option<base_ui::gcode_view_ui::GcodeViewer>,
+    /// The tab of the product preview (a plugin's T-shirt, hoodie…), when it is open; `true` until it was shown the first time.
+    mockup: Option<(base_ui::mockup_ui::MockupTab, bool)>,
     start_from: StartFrom,
     start_lines: Vec<String>,
     /// A job that waits for the check run to find nothing wrong.
@@ -568,6 +571,7 @@ impl App {
             plugins: base_ui::plugins_ui::PluginsUi::new("pencreator", &data_paths().base),
             post_note: None,
             gcode_view: None,
+            mockup: None,
             start_from: StartFrom::default(),
             start_lines: vec![],
             after_check: None,
@@ -1820,6 +1824,7 @@ impl MenuHost for App {
                 }
             }
             Act::PreviewGcode => self.preview_gcode(),
+            Act::ProductPreview => self.mockup = Some(self.mockup.take().map_or((Default::default(), true), |(t, _)| (t, true))),
             Act::LayerPresets => self.presets_ui.show(),
         }
     }
@@ -2671,6 +2676,48 @@ mod tests {
         a.finish_pen(false);
         assert_eq!(a.scene.shapes.len(), 3);
         assert!(!a.history.undo.is_empty(), "drawing is undoable");
+    }
+
+    #[test]
+    fn the_product_preview_is_a_tab_of_the_active_drawing_and_where_the_objects_go_is_saved_with_it() {
+        use base_ui::mockup_ui::{MOCKUP_SECTION, TAB};
+        use base_ui::work_panes::PaneEvent;
+        let _data = DATA.lock().unwrap_or_else(|e| e.into_inner());
+        let mut a = app();
+        drawn(&mut a, 1);
+        let ctx = egui::Context::default();
+        // A plugin with one square piece.
+        let dir = std::env::temp_dir().join(format!("pc-mockup-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("sq")).unwrap();
+        std::fs::write(dir.join("sq/plugin.json"), r#"{"id":"sq","name":"Square","mockups":[{"id":"m","name":"Square","script":"m.rhai"}]}"#).unwrap();
+        std::fs::write(dir.join("sq/m.rhai"), "fn mockup(p, ctx) { let a = polygon([[0, 0], [300, 0], [300, 300], [0, 300]]); a.fill = ctx.colour; #{ panels: [#{ id: \"front\", name: \"Front\", under: a, area: [[0, 0], [300, 0], [300, 300], [0, 300]] }] } }").unwrap();
+        a.plugins.registry = base_core::plugins::Registry::load(&dir);
+        let frame = |a: &mut App| {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                egui::CentralPanel::no_frame().show(ui, |ui| a.central_panes(ui));
+            });
+            out.textures_delta.clear();
+        };
+        a.run_act(&ctx, Act::ProductPreview);
+        let rev = a.rev;
+        frame(&mut a);
+        frame(&mut a);
+        assert!(a.panes.has(TAB));
+        assert_eq!(a.panes.panes[0].shown(), Some(TAB), "the tab comes to the front");
+        assert!(base_ui::work_panes::PaneHost::tab_title(&a, TAB).contains(": "));
+        assert_eq!(a.rev, rev, "looking at the preview changes nothing in the drawing");
+        // Where an object is (as the tab writes it) goes into the project file with the drawing.
+        let id = a.scene.shapes[0].id;
+        let mut st = base_core::mockup::MockupState::new("sq/m");
+        st.objects.insert(format!("s{id}"), base_core::mockup::Placed { panel: "front".into(), dx: 12.0, dy: -3.0, scale: 2.0, angle: 15.0, colour: None });
+        a.kept.set_section(MOCKUP_SECTION, &st);
+        let p = a.to_project();
+        assert_eq!(p.section::<base_core::mockup::MockupState>(MOCKUP_SECTION).unwrap(), Some(st));
+        frame(&mut a);
+        a.pane_event(PaneEvent::Close(TAB));
+        frame(&mut a);
+        assert!(!a.panes.has(TAB) && a.mockup.is_none());
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]
