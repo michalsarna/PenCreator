@@ -94,16 +94,23 @@ fn read_scene(data: &[u8]) -> Result<Scene, String> {
     base_core::svg::read_scene(data)
 }
 
-/// Undo and redo of whole scenes.
+/// One state for undo and redo: the drawing and where its objects go on the product preview (kept in the project, not in the scene).
+#[derive(Clone)]
+struct Step {
+    scene: Scene,
+    mockup: Option<serde_json::Value>,
+}
+
+/// Undo and redo of whole scenes (with the placing of the product preview).
 #[derive(Default)]
 struct History {
-    undo: Vec<Scene>,
-    redo: Vec<Scene>,
+    undo: Vec<Step>,
+    redo: Vec<Step>,
 }
 
 impl History {
     /// Remember `before`, the state before a change.
-    fn push(&mut self, before: Scene) {
+    fn push(&mut self, before: Step) {
         self.undo.push(before);
         if self.undo.len() > UNDO_STEPS {
             self.undo.remove(0);
@@ -111,14 +118,14 @@ impl History {
         self.redo.clear();
     }
     /// The state to go back to, given the current one (which becomes the redo state).
-    fn back(&mut self, now: &Scene) -> Option<Scene> {
+    fn back(&mut self, now: Step) -> Option<Step> {
         let s = self.undo.pop()?;
-        self.redo.push(now.clone());
+        self.redo.push(now);
         Some(s)
     }
-    fn forward(&mut self, now: &Scene) -> Option<Scene> {
+    fn forward(&mut self, now: Step) -> Option<Step> {
         let s = self.redo.pop()?;
-        self.undo.push(now.clone());
+        self.undo.push(now);
         Some(s)
     }
 }
@@ -170,6 +177,7 @@ pub fn act_icon(a: Act) -> Option<&'static str> {
         Act::ProjectSetup => Some("sliders-horizontal"),
         Act::ZoneSettings => Some("ban"),
         Act::PreviewGcode => Some("file-code"),
+        Act::ProductPreview => Some("shirt"),
         Act::LayerPresets => Some("layers"),
         Act::SetLang(_) | Act::SetScheme(_) => None,
     }
@@ -382,6 +390,8 @@ struct App {
     post_note: Option<String>,
     /// The G-code file shown in place of the work area (File > View G-code file…).
     gcode_view: Option<base_ui::gcode_view_ui::GcodeViewer>,
+    /// The tab of the product preview (a plugin's T-shirt, hoodie…), when it is open; `true` until it was shown the first time.
+    mockup: Option<(base_ui::mockup_ui::MockupTab, bool)>,
     start_from: StartFrom,
     start_lines: Vec<String>,
     /// A job that waits for the check run to find nothing wrong.
@@ -568,6 +578,7 @@ impl App {
             plugins: base_ui::plugins_ui::PluginsUi::new("pencreator", &data_paths().base),
             post_note: None,
             gcode_view: None,
+            mockup: None,
             start_from: StartFrom::default(),
             start_lines: vec![],
             after_check: None,
@@ -904,6 +915,20 @@ impl App {
         (self.device.area.x, self.device.area.y)
     }
 
+    /// The state of now for the history: the drawing and the placing of the product preview.
+    fn step(&self) -> Step {
+        Step { scene: self.scene.clone(), mockup: self.kept.section::<serde_json::Value>(base_ui::mockup_ui::MOCKUP_SECTION).ok().flatten() }
+    }
+
+    /// Go back (or forward) to a state of the history.
+    fn restore(&mut self, s: Step) {
+        self.scene = s.scene;
+        match s.mockup {
+            Some(v) => self.kept.set_section(base_ui::mockup_ui::MOCKUP_SECTION, &v),
+            None => self.kept.remove_section(base_ui::mockup_ui::MOCKUP_SECTION),
+        }
+    }
+
     /// Something in the project changed: the plot is out of date.
     fn touch_rev(&mut self) {
         self.rev += 1;
@@ -914,8 +939,9 @@ impl App {
         if base_ui::editor::photo_edit::take_undo(self, false) {
             return;
         }
-        if let Some(s) = self.history.back(&self.scene) {
-            self.scene = s;
+        let now = self.step();
+        if let Some(s) = self.history.back(now) {
+            self.restore(s);
             self.touch_rev();
             self.forget_missing();
         }
@@ -926,8 +952,9 @@ impl App {
         if base_ui::editor::photo_edit::take_undo(self, true) {
             return;
         }
-        if let Some(s) = self.history.forward(&self.scene) {
-            self.scene = s;
+        let now = self.step();
+        if let Some(s) = self.history.forward(now) {
+            self.restore(s);
             self.touch_rev();
             self.forget_missing();
         }
@@ -1546,7 +1573,7 @@ impl EditorHost for App {
         self.layers.get(layer).is_none_or(|l| l.visible)
     }
     fn checkpoint(&mut self) {
-        let before = self.scene.clone();
+        let before = self.step();
         self.history.push(before);
     }
     fn touch(&mut self) {
@@ -1820,6 +1847,7 @@ impl MenuHost for App {
                 }
             }
             Act::PreviewGcode => self.preview_gcode(),
+            Act::ProductPreview => self.mockup = Some(self.mockup.take().map_or((Default::default(), true), |(t, _)| (t, true))),
             Act::LayerPresets => self.presets_ui.show(),
         }
     }
@@ -2353,8 +2381,9 @@ mod tests {
         let b = a.scene.shapes.last().unwrap().bounds().unwrap();
         assert!((b.min.y - (h - 25.0)).abs() < 1e-9 && (b.min.x - 35.0).abs() < 1e-9, "{b:?}");
         assert!(a.status.starts_with("Imported"), "{}", a.status);
-        let now = a.scene.clone();
-        a.scene = a.history.back(&now).unwrap();
+        let now = a.step();
+        let s = a.history.back(now).unwrap();
+        a.restore(s);
         assert_eq!(a.scene.shapes.len(), before);
         std::fs::remove_dir_all(dir).ok();
     }
@@ -2671,6 +2700,71 @@ mod tests {
         a.finish_pen(false);
         assert_eq!(a.scene.shapes.len(), 3);
         assert!(!a.history.undo.is_empty(), "drawing is undoable");
+    }
+
+    #[test]
+    fn the_product_preview_is_a_tab_of_the_active_drawing_and_where_the_objects_go_is_saved_with_it() {
+        use base_ui::mockup_ui::{MOCKUP_SECTION, TAB};
+        use base_ui::work_panes::PaneEvent;
+        let _data = DATA.lock().unwrap_or_else(|e| e.into_inner());
+        let mut a = app();
+        drawn(&mut a, 1);
+        let ctx = egui::Context::default();
+        // A plugin with one square piece.
+        let dir = std::env::temp_dir().join(format!("pc-mockup-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("sq")).unwrap();
+        std::fs::write(dir.join("sq/plugin.json"), r#"{"id":"sq","name":"Square","mockups":[{"id":"m","name":"Square","script":"m.rhai"}]}"#).unwrap();
+        std::fs::write(dir.join("sq/m.rhai"), "fn mockup(p, ctx) { let a = polygon([[0, 0], [300, 0], [300, 300], [0, 300]]); a.fill = ctx.colour; #{ panels: [#{ id: \"front\", name: \"Front\", under: a, area: [[0, 0], [300, 0], [300, 300], [0, 300]] }] } }").unwrap();
+        a.plugins.registry = base_core::plugins::Registry::load(&dir);
+        let frame = |a: &mut App| {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                egui::CentralPanel::no_frame().show(ui, |ui| a.central_panes(ui));
+            });
+            out.textures_delta.clear();
+        };
+        a.run_act(&ctx, Act::ProductPreview);
+        let rev = a.rev;
+        frame(&mut a);
+        frame(&mut a);
+        assert!(a.panes.has(TAB));
+        assert_eq!(a.panes.panes[0].shown(), Some(TAB), "the tab comes to the front");
+        assert!(base_ui::work_panes::PaneHost::tab_title(&a, TAB).contains(": "));
+        assert_eq!(a.rev, rev, "looking at the preview changes nothing in the drawing");
+        // Where an object is (as the tab writes it) goes into the project file with the drawing.
+        let id = a.scene.shapes[0].id;
+        let mut st = base_core::mockup::MockupState::new("sq/m");
+        st.objects.insert(format!("s{id}"), base_core::mockup::Placed { panel: "front".into(), dx: 12.0, dy: -3.0, scale: 2.0, angle: 15.0, colour: None });
+        a.kept.set_section(MOCKUP_SECTION, &st);
+        let p = a.to_project();
+        assert_eq!(p.section::<base_core::mockup::MockupState>(MOCKUP_SECTION).unwrap(), Some(st.clone()));
+        // Moving an object is one step of Undo (as the tab does it: a checkpoint, then the new section), and Redo puts it back.
+        let mut moved = st.clone();
+        moved.objects.get_mut(&format!("s{id}")).unwrap().dx = 40.0;
+        let shapes = a.scene.shapes.len();
+        a.checkpoint();
+        a.kept.set_section(MOCKUP_SECTION, &moved);
+        let placed = |a: &App| a.kept.section::<base_core::mockup::MockupState>(MOCKUP_SECTION).unwrap();
+        App::undo(&mut a);
+        assert_eq!(placed(&a), Some(st.clone()), "undo takes the object back");
+        assert_eq!(a.scene.shapes.len(), shapes, "the drawing stays as it was");
+        App::redo(&mut a);
+        assert_eq!(placed(&a), Some(moved));
+        // Undo back to before the first placing: no section at all, the tab starts again from the plugin.
+        a.history = History::default();
+        a.kept.remove_section(MOCKUP_SECTION);
+        a.checkpoint();
+        a.kept.set_section(MOCKUP_SECTION, &st);
+        App::undo(&mut a);
+        assert_eq!(placed(&a), None);
+        frame(&mut a);
+        assert!(a.kept.section::<serde_json::Value>(MOCKUP_SECTION).unwrap().is_none(), "showing the tab again does not write it back");
+        App::redo(&mut a);
+        assert_eq!(placed(&a), Some(st));
+        frame(&mut a);
+        a.pane_event(PaneEvent::Close(TAB));
+        frame(&mut a);
+        assert!(!a.panes.has(TAB) && a.mockup.is_none());
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]

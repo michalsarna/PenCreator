@@ -247,7 +247,7 @@ impl App {
         let (w, h) = self.piece_size();
         let o = self.piece_origin();
         let Some(layer) = self.layers.len().checked_sub(1) else { return };
-        let before = self.scene.clone();
+        let before = self.step();
         let (g, a) = (MARK_GAP, MARK_ARM);
         for (x, y, sx, sy) in [(-g, -g, 1.0, 1.0), (w + g, -g, -1.0, 1.0), (-g, h + g, 1.0, -1.0), (w + g, h + g, -1.0, -1.0)] {
             let (x, y) = (x + o.x, y + o.y);
