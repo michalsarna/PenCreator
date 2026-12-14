@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream data of the Linux packages (/usr/share/metainfo): the software centres (GNOME Software, KDE Discover, the
+     App Center of Ubuntu) show the licence, the author and the date of the release of the installed program from it.
+     The release workflow puts the version and the day of the release in the empty releases element. -->
+<component type="desktop-application">
+  <id>io.github.michalsarna.pencreator</id>
+  <name>PenCreator</name>
+  <summary>Design and control software for pen plotters</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <developer id="io.github.michalsarna">
+    <name>PenCreator contributors</name>
+  </developer>
+  <description>
+    <p>PenCreator is an open-source program that designs drawings for pen plotters and plots them.</p>
+    <p>Design shapes or import SVG and PDF, set pens as layers, see the plot and write G-code for pen plotters.</p>
+  </description>
+  <launchable type="desktop-id">pencreator.desktop</launchable>
+  <url type="homepage">https://michalsarna.github.io/creatorapps/</url>
+  <url type="bugtracker">https://github.com/michalsarna/PenCreator/issues</url>
+  <url type="help">https://github.com/michalsarna/PenCreator/wiki</url>
+  <url type="vcs-browser">https://github.com/michalsarna/PenCreator</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The plot of a drawing</caption>
+      <image>https://raw.githubusercontent.com/michalsarna/PenCreator/main/docs/screenshots/09-plot.png</image>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>pencreator</binary>
+    <mediatype>application/x-creator-project</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases/>
+</component>
