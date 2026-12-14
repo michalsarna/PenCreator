@@ -12,6 +12,8 @@ PenCreator는 **장치**(Device) 탭(연결), **제어**(Control) 탭, **기계*
 
 **기계 → 장치 설정…**(Machine → Device settings…)의 **연결**(Connection) 페이지에서 연결을 설정하고(**시리얼 포트**(Serial port)와 **포트**(Port), 또는 **네트워크 (TCP, 예: ser2net)**(Network (TCP, e.g. ser2net))와 **호스트**(Host)), **장치** 탭에서 **연결**(Connect)을 눌러 연결합니다. 프로그램은 컨트롤러를 읽습니다(펌웨어는 `$I`, 설정은 `$$`, 상태는 `$G`). 장치 설정의 **기계**(Machine) 페이지에서 **기계 읽기**(Read the machine)는 컨트롤러가 보고하는 내용을 보여 주고, **이 값을 장치에 사용**(Use these values for the device)은 X와 Y의 이동 범위와 이동 속도를 장치로 복사하므로 직접 입력할 필요가 없습니다. 새 장치는 **일반적인 용지 크기…**(A usual sheet size…)에서 시작할 수도 있습니다(시작점일 뿐입니다).
 
+**USB 연결과 DTR:** USB 포트의 GRBL 보드(Arduino)는 포트를 열 때 다시 시작하므로, GRBL이 시작 메시지(`Grbl 1.1h ['$' for help]`)를 출력할 때까지 프로그램은 아무것도 보내지 않습니다. 다시 시작하지 않은 보드는 3초 뒤 소프트 리셋(`0x18`)을 받습니다. 네트워크(TCP) 연결은 소프트 리셋을 바로 보냅니다. *포트를 연 뒤 DTR 해제*(Release DTR after opening the port; **연결** 페이지, 시리얼 포트만, 기본값 꺼짐)는 DTR이 설정된 동안 리셋 상태로 남는 보드(macOS의 일부 Arduino Mega 보드 등)를 위한 것입니다. 연결 후 콘솔에 아무것도 나오지 않으면 켜고, 되돌리려면 끄세요. ESP32 보드(FluidNC, Grbl_ESP32)에서는 끄세요: 리셋 상태로 남을 수 있습니다.
+
 ## 제어 탭
 
 * **위치**(Position): X, Y, Z의 작업 위치와 기계 위치를 큰 숫자로 보여 줍니다. **X0 Y0 Z0**(각 축의 왼쪽)은 공구가 있는 곳을 작업 원점으로 만듭니다(`G10 L20`). 숫자를 클릭하면 위치를 입력할 수 있습니다. 그 아래: **모두 원점**(Zero all), **X와 Y 원점**(Zero X and Y), **X0 Y0으로 이동**(Go to X0 Y0)(먼저 안전 높이로 올림), **Z를 안전 높이로**(Z to safe height). **좌표계**(Coordinates)는 G54 … G59를 고릅니다.

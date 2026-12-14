@@ -12,6 +12,8 @@ PenCreator 通过 **设备**（Device）标签页（连接）、**控制**（Con
 
 在 **机器 → 设备设置…**（Machine → Device settings…）的 **连接**（Connection）页面设置连接（**串口**（Serial port）及 **端口**（Port），或 **网络（TCP，例如 ser2net）**（Network (TCP, e.g. ser2net)）及 **主机**（Host）），然后在 **设备** 标签页上点击 **连接**（Connect）。程序会读取控制器（`$I` 读取固件，`$$` 读取设置，`$G` 读取状态）。在设备设置的 **机器**（Machine）页面中，**读取机器**（Read the machine）显示控制器报告的内容，**将这些值用于设备**（Use these values for the device）会把 X 和 Y 的行程以及移动速度复制到设备中，这样你就不必手动输入。新设备也可以从 **常用纸张尺寸…**（A usual sheet size…）开始（仅作为起点）。
 
+**USB 连接与 DTR：**USB 端口上的 GRBL 主板（Arduino）在端口打开时会重新启动，因此在 GRBL 打印启动信息（`Grbl 1.1h ['$' for help]`）之前，程序不发送任何内容；没有重新启动的主板会在 3 秒后收到软复位（`0x18`）。网络（TCP）连接会立即发送软复位。*打开端口后释放 DTR*（*Release DTR after opening the port*；在**连接**页面，仅串口，默认关闭）适用于 DTR 置位期间一直处于复位状态的主板，例如 macOS 上的某些 Arduino Mega：连接后控制台没有任何输出时勾选它，取消勾选即可恢复。ESP32 主板（FluidNC、Grbl_ESP32）请保持关闭：否则它们可能一直处于复位状态。
+
 ## 控制标签页
 
 * **位置**（Position）：X、Y 和 Z 的工作坐标和机器坐标，以大字显示。**X0 Y0 Z0**（位于各轴左侧）把工具当前所在的位置设为工作零点（`G10 L20`）；单击数字可输入位置。其下方有：**全部归零**（Zero all）、**X 和 Y 归零**（Zero X and Y）、**移到 X0 Y0**（Go to X0 Y0）（先抬到安全高度）和 **Z 到安全高度**（Z to safe height）。**坐标系**（Coordinates）可选择 G54 … G59。
