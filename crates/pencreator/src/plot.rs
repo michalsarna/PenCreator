@@ -560,6 +560,8 @@ fn elements_by_distance(scene: &Scene, dev: &Device) -> Vec<Scene> {
 
 /// The moves as `generate` makes them, with what the program asks of the job (`JobOptions`).
 pub fn generate_with(scene: &Scene, layers: &[PenLayer], dev: &Device, opts: JobOptions) -> Program {
+    // A nesting area is only a place to nest shapes in: never drawn.
+    let scene = &*scene.without_nest_areas();
     let mut g = Gen { prog: Program::default(), at: [0.0, 0.0], images: 0, outside: false, too_many: false, budget: MAX_HATCH_LINES, pen: None, last_layer: 0, heading: [1.0, 0.0], knife_no_fill: false, knife_small: 0 };
     if opts.one_by_one {
         let elements = elements_by_distance(scene, dev);
@@ -1011,6 +1013,24 @@ mod tests {
 
     fn drawn(prog: &Program) -> f64 {
         prog.draw_length()
+    }
+
+    #[test]
+    fn a_nesting_area_is_never_drawn() {
+        let layers = default_layers();
+        let dev = Device::dummy();
+        let mut scene = Scene::default();
+        square(&mut scene, 0, 20.0, 20.0, 30.0);
+        let plain = generate(&scene, &layers, &dev);
+        let area = scene.add(0, Kind::Rect { w: 150.0, h: 100.0 }, Xf::translate(5.0, 5.0));
+        assert!(drawn(&generate(&scene, &layers, &dev)) > drawn(&plain) + 400.0, "a plain rectangle is drawn");
+        scene.shape_mut(area).unwrap().nest_area = true;
+        for one_by_one in [false, true] {
+            let a = generate_with(&scene, &layers, &dev, JobOptions { one_by_one });
+            let b = generate_with(&scene.without_nest_areas(), &layers, &dev, JobOptions { one_by_one });
+            assert_eq!(a.moves.len(), b.moves.len());
+            assert!((drawn(&a) - drawn(&plain)).abs() < 1e-9);
+        }
     }
 
     /// With a rotary the drawing may not be higher than the way round the workpiece.
