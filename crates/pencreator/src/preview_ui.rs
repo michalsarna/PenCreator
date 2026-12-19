@@ -747,6 +747,18 @@ mod tests {
         assert!(!a.show_plot);
     }
 
+    /// Both frames go round the program of the job: what lies beside the work area is not in it.
+    #[test]
+    fn the_box_of_the_job_leaves_out_what_lies_beside_the_work_area() {
+        let ctx = egui::Context::default();
+        let mut a = App::build(&ctx, None, false);
+        a.new_design();
+        a.scene.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(20.0, 20.0));
+        let on = a.make_program().bounds().expect("drawn");
+        a.scene.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(a.device.area.x + 50.0, 20.0));
+        assert_eq!(a.make_program().bounds(), Some(on));
+    }
+
     #[test]
     fn the_preview_is_always_a_tab_of_the_work_area_and_draws_there() {
         let ctx = egui::Context::default();
