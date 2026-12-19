@@ -432,7 +432,7 @@ impl App {
             let (w, h) = self.piece_size();
             let o = self.piece_origin();
             let pts = [o, Pt::new(o.x + w, o.y), Pt::new(o.x + w, o.y + h), Pt::new(o.x, o.y + h), o].map(to);
-            v.painter.add(egui::Shape::dashed_line(&pts, egui::Stroke::new(1.2, egui::Color32::from_rgba_unmultiplied(0xb0, 0x7a, 0x30, 200)), 8.0, 4.0));
+            v.painter.extend(base_ui::lines::dashed(v.rect, &pts, egui::Stroke::new(1.2, egui::Color32::from_rgba_unmultiplied(0xb0, 0x7a, 0x30, 200)), 8.0, 4.0));
         }
         let Some(t) = &self.two else { return };
         if t.ghosts {
