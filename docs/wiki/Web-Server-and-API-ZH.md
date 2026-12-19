@@ -26,7 +26,7 @@
 |---|---|
 | `GET /api/status` | 程序、设备（名称、控制器、是否已连接、状态、X、Y）、作业（是否运行中、已完成 / 总行数、已用和估算秒数）以及项目（文件名、修订、描述） |
 | `GET /api/project.svg` | 以 SVG 形式返回项目 |
-| `GET /api/cameras` | 摄像头：索引、名称、是否启用、是否当前、`rotation`、`rotated`、`url`（摄像头自身的 http / https 地址，或 `null`）以及 `snapshot` |
+| `GET /api/cameras` | 摄像头：索引、名称、是否启用、是否当前、`rotation`、`rotated`、`url`（摄像头自身的 http / https 地址，或 `null`；地址中含有用户名和密码时也为 `null`，不会给出，此时使用 `snapshot`）以及 `snapshot` |
 | `GET /api/camera.jpg` | 摄像头视图的最新画面，JPEG 格式（仅当程序中的摄像头视图打开时；否则返回 503） |
 | `POST /api/stop` | 停止正在运行的作业（与 STOP 相同） |
 | `POST /api/home` | 回原点，仅在已连接且没有作业运行时 |
