@@ -301,7 +301,9 @@ struct App {
     view: PlotView,
     playback: base_ui::playback::Playback,
     show_plot: bool,
-    prog: Option<Program>,
+    prog: Option<std::sync::Arc<Program>>,
+    /// What the preview shows: the project as it was when the preview was opened or gone to.
+    pv_hold: base_ui::preview_hold::PreviewHold<preview_ui::Previewed>,
     /// Counts the changes of the project; the program is made again when it differs from `prog_rev`.
     rev: u64,
     /// The layers that hold pictures and were switched to the Picture drawing already (so that a person who changes the
@@ -514,6 +516,7 @@ impl App {
             playback: base_ui::playback::Playback::default(),
             show_plot: false,
             prog: None,
+            pv_hold: Default::default(),
             rev: 0,
             picture_layers: Default::default(),
             pens: {
@@ -1765,13 +1768,7 @@ impl MenuHost for App {
             Act::GenerateShape => self.plugins.gen_open = true,
             Act::OnlineClipart => self.open_online_clipart_search(ctx),
             Act::Preview => self.open_preview(),
-            Act::TogglePreview => {
-                if self.show_plot {
-                    self.show_plot = false;
-                } else {
-                    self.open_preview();
-                }
-            }
+            Act::TogglePreview => self.toggle_preview(ctx),
             Act::DeviceSettings => self.open_device_settings(),
             Act::Firmware => self.fw_open = true,
             Act::Calibration => self.cal.open = true,

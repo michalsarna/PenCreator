@@ -70,7 +70,7 @@ Gdy następna warstwa wymaga innego pisaka, zadanie zatrzymuje się na zmianę. 
 * ostrzeżenia na pomarańczowo: obraz, którego nie da się narysować, rysunek częściowo poza obszarem roboczym, wypełnienie ze zbyt wieloma liniami;
 * Pasek powiększenia w lewym dolnym rogu obrazu: przybliż, oddal, **Resetuj widok** (obszar roboczy) i **Dopasuj do wszystkich obiektów** (wszystkie linie); kółko przybliża, przeciąganie przesuwa, dwuklik wraca do pierwszego widoku.
 
-Podgląd nadąża za zmianami rysunku. Przycisk **Ścieżki** (zielony, gdy włączony) rysuje te same drogi na obszarze roboczym: linie w kolorach ich warstw i ruchy z podniesionym pisakiem na jasnoniebiesko.
+Podgląd powstaje, gdy otwierasz jego kartę, przechodzisz na nią albo ją klikasz, a nie podczas pracy nad projektem. Gdy podgląd jest w panelu obok rysunku, wiersz nad obrazem mówi, że projekt się od tego czasu zmienił, a **Odśwież** (albo kliknięcie karty) tworzy go od nowa. Przycisk **Ścieżki** (zielony, gdy włączony) rysuje te same drogi na obszarze roboczym: linie w kolorach ich warstw i ruchy z podniesionym pisakiem na jasnoniebiesko.
 
 ![Wykres zadania](https://raw.githubusercontent.com/michalsarna/PenCreator/main/docs/screenshots/09-plot.png)
 
