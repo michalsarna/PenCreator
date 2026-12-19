@@ -30,6 +30,13 @@ pub(crate) struct Sides {
     pub other_history: History,
 }
 
+impl Sides {
+    /// The sides without their undo history.
+    pub(crate) fn drawings(&self) -> Sides {
+        Sides { flip: self.flip, ghosts: self.ghosts, shown_b: self.shown_b, other: self.other.clone(), other_history: History::default() }
+    }
+}
+
 /// What PenCreator asks of the shared window.
 fn kind() -> SetupKind {
     SetupKind {

@@ -73,7 +73,7 @@ Most entries work on the selected shapes; the same commands are in the right-cli
 | **Flip horizontal**, **Flip vertical** | | Mirrors the selection. |
 | **Rotate 90° CW**, **Rotate 90° CCW** | | Turns the selection by a quarter. |
 | **Group** | Ctrl+G | Makes one group of the selected shapes. |
-| **Ungroup** | Ctrl+Shift+G | Breaks the group up. |
+| **Ungroup** | Ctrl+Shift+G / Ctrl+U | Breaks the group up. |
 | **Lock** | Ctrl+L | Locked shapes cannot be moved or changed. |
 | **Unlock** | Ctrl+Shift+L | Frees them again. |
 | **Bring to front**, **Send to back** | | Changes the order of the shapes in the drawing. |

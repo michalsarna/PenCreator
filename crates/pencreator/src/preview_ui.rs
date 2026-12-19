@@ -41,6 +41,55 @@ impl PlotView {
     }
 }
 
+/// What the preview is drawn from, as it was when the preview was made (see `base_ui::preview_hold`).
+pub(crate) struct Previewed {
+    scene: base_core::scene::Scene,
+    sel: Vec<u64>,
+    layers: Vec<crate::layers::PenLayer>,
+    pens: crate::pens::PenLibrary,
+    device: crate::device::Device,
+    two: Option<crate::sides::Sides>,
+    rev: u64,
+    one_by_one: bool,
+    selection_only: bool,
+    prog: Option<std::sync::Arc<Program>>,
+    prog_rev: u64,
+}
+
+impl App {
+    /// The project as it is now, for the preview.
+    fn previewed(&self) -> Previewed {
+        Previewed {
+            scene: self.scene.clone(),
+            sel: self.ed.sel.clone(),
+            layers: self.layers.clone(),
+            pens: self.pens.clone(),
+            device: self.device.clone(),
+            two: self.two.as_ref().map(|t| t.drawings()),
+            rev: self.rev,
+            one_by_one: self.one_by_one,
+            selection_only: self.selection_only,
+            prog: self.prog.clone(),
+            prog_rev: self.prog_rev,
+        }
+    }
+
+    /// Put what the preview was made from in the place of the project, to draw the preview; called again it puts the project back.
+    fn swap_previewed(&mut self, s: &mut Previewed) {
+        std::mem::swap(&mut self.scene, &mut s.scene);
+        std::mem::swap(&mut self.ed.sel, &mut s.sel);
+        std::mem::swap(&mut self.layers, &mut s.layers);
+        std::mem::swap(&mut self.pens, &mut s.pens);
+        std::mem::swap(&mut self.device, &mut s.device);
+        std::mem::swap(&mut self.two, &mut s.two);
+        std::mem::swap(&mut self.rev, &mut s.rev);
+        std::mem::swap(&mut self.one_by_one, &mut s.one_by_one);
+        std::mem::swap(&mut self.selection_only, &mut s.selection_only);
+        std::mem::swap(&mut self.prog, &mut s.prog);
+        std::mem::swap(&mut self.prog_rev, &mut s.prog_rev);
+    }
+}
+
 impl App {
     /// The moves of the pen for the project as it is now: of what lies at least partly on the work area. What lies beside it is never
     /// drawn, nor shown in a preview, and a big drawing kept there does not make them slow.
@@ -118,7 +167,7 @@ impl App {
     /// The program is made again when the project changed since it was made.
     pub(crate) fn refresh_program(&mut self) {
         if self.prog.is_none() || self.prog_rev != self.job_stamp() {
-            self.prog = Some(self.preview_program());
+            self.prog = Some(std::sync::Arc::new(self.preview_program()));
             self.prog_rev = self.job_stamp();
         }
     }
@@ -165,9 +214,11 @@ impl App {
     /// Open the plot window with a fresh program.
     pub(crate) fn open_preview(&mut self) {
         self.note_outside();
-        self.prog = Some(self.preview_program());
+        self.prog = Some(std::sync::Arc::new(self.preview_program()));
         self.prog_rev = self.job_stamp();
+        self.pv_hold.refresh();
         self.show_plot = true;
+        self.panes.select(base_ui::work_panes::Content::Preview);
     }
 
     /// The G-code of the drawing as text (with the postprocessors), and the program it was made from. `None` (the reason is in the
@@ -285,8 +336,9 @@ impl App {
     }
 
     /// The options, totals and the picture (the same in the window and in the tab).
-    pub(crate) fn preview_body(&mut self, ui: &mut egui::Ui) {
-        let prog = self.prog.as_ref().expect("the program was made above");
+    /// The side chosen in it, when another one than the shown was.
+    pub(crate) fn preview_body(&mut self, ui: &mut egui::Ui) -> Option<bool> {
+        let prog: &Program = self.prog.as_ref().expect("the program was made above");
         // A two-sided drawing: the preview is of one side, the same one as the work area shows (and the one that is drawn). The side
         // changes after the picture, so the program shown is never one of the other side.
         let side_b = self.two.as_ref().map(|t| t.shown_b);
@@ -327,11 +379,7 @@ impl App {
             let sheet = Sheet { back: base_ui::editor::EditorHost::workspace_fill(self), size: (w, h), fill: paper, parts: &parts, units: (shown, self.device.units) };
             show_plot(ui, &mut self.view, prog, &self.layers, &self.pens, &sheet);
         }
-        if let (Some(now), Some(want)) = (side_b, want_b) {
-            if now != want {
-                self.show_side(want);
-            }
-        }
+        want_b.filter(|want| side_b != Some(*want))
     }
 
     /// The preview as a tab of the work area, in place of the drawing.
@@ -343,12 +391,41 @@ impl App {
         if self.playback.playing && base_ui::playback::clicked_away(ui, ui.max_rect()) {
             self.playback.playing = false;
         }
-        self.refresh_program();
-        ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 4.0;
-            ui.label(RichText::new(tr("Preview")).strong());
-        });
-        egui::Frame::new().inner_margin(egui::Margin { left: 8, right: 8, top: 0, bottom: 3 }).show(ui, |ui| self.preview_body(ui));
+        // Made when the tab is opened or gone to, not while the project changes: until then it is drawn from what it was made from.
+        let stale = self.hold_preview(ui.ctx());
+        self.pv_hold.title(ui, stale);
+        let mut held = if stale { self.pv_hold.take() } else { None };
+        if let Some(s) = held.as_mut() {
+            self.swap_previewed(s);
+        }
+        let want = egui::Frame::new().inner_margin(egui::Margin { left: 8, right: 8, top: 0, bottom: 3 }).show(ui, |ui| self.preview_body(ui)).inner;
+        if let Some(mut s) = held {
+            self.swap_previewed(&mut s);
+            self.pv_hold.give_back(s);
+        }
+        if let Some(want) = want {
+            // The side chosen in the preview: shown in the work area too.
+            self.show_side(want);
+            self.pv_hold.refresh();
+            ui.ctx().request_repaint();
+        }
+    }
+
+    /// Make the preview when it is due; `true` when the project has changed since it was made.
+    fn hold_preview(&mut self, ctx: &egui::Context) -> bool {
+        if self.pv_hold.begin(ctx, self.slot) {
+            self.refresh_program();
+            self.pv_hold.keep(self.slot, self.job_stamp(), self.previewed());
+        }
+        let stamp = self.job_stamp();
+        let stale = self.pv_hold.stale(stamp);
+        // The toolpaths over the work area may have made the program of another moment in the meantime.
+        if !stale && (self.prog.is_none() || self.prog_rev != stamp) {
+            if let Some(s) = self.pv_hold.state() {
+                (self.prog, self.prog_rev) = (s.prog.clone(), s.prog_rev);
+            }
+        }
+        stale
     }
 
     /// Is the preview a tab of the work area (so that the bar of the tabs has one for it)?
@@ -577,7 +654,7 @@ mod tests {
     }
 
     #[test]
-    fn the_window_follows_the_project_and_is_drawn() {
+    fn the_preview_is_made_again_when_it_is_asked_for_and_is_drawn() {
         let ctx = egui::Context::default();
         let mut a = App::build(&ctx, None, false);
         a.open_preview();
@@ -589,12 +666,17 @@ mod tests {
         out.textures_delta.clear();
         a.scene.add(0, Kind::Rect { w: 30.0, h: 30.0 }, Xf::translate(20.0, 20.0));
         a.touch_rev();
-        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
-            a.preview_window(ui.ctx());
-            egui::CentralPanel::no_frame().show(ui, |ui| a.preview_work_panel(ui));
-        });
-        out.textures_delta.clear();
-        assert!(!a.prog.as_ref().unwrap().is_empty(), "the new shape is drawn");
+        for asked in [false, true] {
+            if asked {
+                a.pv_hold.refresh();
+            }
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                a.preview_window(ui.ctx());
+                egui::CentralPanel::no_frame().show(ui, |ui| a.preview_work_panel(ui));
+            });
+            out.textures_delta.clear();
+            assert_eq!(!a.prog.as_ref().unwrap().is_empty(), asked, "the new shape is drawn once it is asked for");
+        }
         assert_eq!(a.prog_rev, a.job_stamp());
         a.view.progress = 0.4;
         let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
@@ -615,6 +697,66 @@ mod tests {
         };
         assert_eq!(zoom_of(super::Fit::Area), 1.0);
         assert!(zoom_of(super::Fit::Elements) > 1.5);
+    }
+
+    /// The preview in a pane beside the drawing: the changes of the drawing make no preview; a click on its button goes to the tab and
+    /// makes it, and the next one closes it.
+    #[test]
+    fn a_preview_beside_the_drawing_waits_until_it_is_gone_to_and_its_button_brings_it_to_the_front_first() {
+        use base_ui::work_panes::Content;
+        let ctx = egui::Context::default();
+        let mut a = App::build(&ctx, None, false);
+        a.new_design();
+        a.toolpaths_on = false;
+        let doc = Content::Doc(a.slot);
+        let frame = |a: &mut App| {
+            let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+                a.preview_window(ui.ctx());
+                egui::CentralPanel::no_frame().show(ui, |ui| a.central_panes(ui));
+            });
+            out.textures_delta.clear();
+        };
+        let moves = |a: &App| a.pv_hold.state().unwrap().prog.as_ref().unwrap().moves.len();
+        a.toggle_preview(&ctx);
+        frame(&mut a);
+        a.panes.move_to(Content::Preview, 1, None);
+        a.panes.select(doc);
+        frame(&mut a);
+        assert_eq!(moves(&a), 0);
+        a.scene.add(0, Kind::Rect { w: 30.0, h: 30.0 }, Xf::translate(20.0, 20.0));
+        a.touch_rev();
+        for _ in 0..3 {
+            frame(&mut a);
+        }
+        assert!(moves(&a) == 0 && a.pv_hold.stale(a.job_stamp()), "not while the drawing is worked on");
+        assert_eq!(a.scene.shapes.len(), 1, "the drawing is back in its place");
+        a.toggle_preview(&ctx);
+        frame(&mut a);
+        assert!(a.show_plot && moves(&a) > 0 && !a.pv_hold.stale(a.job_stamp()), "gone to: made now");
+        a.toggle_preview(&ctx);
+        frame(&mut a);
+        assert!(!a.show_plot, "it was in use: closed");
+        // As a tab behind the drawing: to the front first.
+        a.toggle_preview(&ctx);
+        frame(&mut a);
+        a.panes.select(doc);
+        frame(&mut a);
+        a.toggle_preview(&ctx);
+        assert!(a.show_plot && a.panes.panes[a.panes.focus].shown() == Some(Content::Preview));
+        a.toggle_preview(&ctx);
+        assert!(!a.show_plot);
+    }
+
+    /// Both frames go round the program of the job: what lies beside the work area is not in it.
+    #[test]
+    fn the_box_of_the_job_leaves_out_what_lies_beside_the_work_area() {
+        let ctx = egui::Context::default();
+        let mut a = App::build(&ctx, None, false);
+        a.new_design();
+        a.scene.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(20.0, 20.0));
+        let on = a.make_program().bounds().expect("drawn");
+        a.scene.add(0, Kind::Rect { w: 10.0, h: 10.0 }, Xf::translate(a.device.area.x + 50.0, 20.0));
+        assert_eq!(a.make_program().bounds(), Some(on));
     }
 
     #[test]

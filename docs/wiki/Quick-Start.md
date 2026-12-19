@@ -70,7 +70,7 @@ When the next layer needs another pen, the job stops for the change. Everything 
 * warnings in orange: a picture that cannot be drawn, a drawing that lies partly outside the work area, a fill with too many lines;
 * The zoom bar in the lower left corner of the picture: zoom in, zoom out, **Reset view** (the work area) and **Fit all objects** (all the lines); the wheel zooms, a drag moves, a double click goes back to the first view.
 
-The preview follows the drawing as you change it. The **Toolpaths** button (green while it is on) draws the same paths over the work area instead: the lines in the colours of their layers and the moves with the pen up in light blue.
+The preview is made when its tab is opened, gone to or clicked, not while you work on the project. With the preview in a pane beside the drawing, a line above the picture says when the project has changed since, and **Refresh** there (or a click on the tab) makes it again. The **Toolpaths** button (green while it is on) draws the same paths over the work area instead: the lines in the colours of their layers and the moves with the pen up in light blue.
 
 ![The plot of the job](https://raw.githubusercontent.com/michalsarna/PenCreator/main/docs/screenshots/09-plot.png)
 

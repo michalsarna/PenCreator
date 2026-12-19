@@ -23,7 +23,7 @@ These are shown next to the entries of the menus (see [Menus](Menus)). In the me
 | Delete or Backspace | **Edit → Delete** (with the **Node edit (N)** tool and nodes selected: deletes the nodes) |
 | Ctrl+A | **Edit → Select all** |
 | Ctrl+G | **Arrange → Group** |
-| Ctrl+Shift+G | **Arrange → Ungroup** |
+| Ctrl+Shift+G / Ctrl+U | **Arrange → Ungroup** |
 | Ctrl+L | **Arrange → Lock** |
 | Ctrl+Shift+L | **Arrange → Unlock** |
 | N | **Arrange → Edit nodes** (the **Node edit (N)** tool) |

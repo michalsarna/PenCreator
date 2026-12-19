@@ -25,7 +25,7 @@
 | Delete 或 Backspace | **编辑 → 删除**（Edit → Delete）（使用 **节点编辑 (N)**（Node edit (N)）工具并选中节点时：删除节点） |
 | Ctrl+A | **编辑 → 全选**（Edit → Select all） |
 | Ctrl+G | **排列 → 编组**（Arrange → Group） |
-| Ctrl+Shift+G | **排列 → 取消编组**（Arrange → Ungroup） |
+| Ctrl+Shift+G / Ctrl+U | **排列 → 取消编组**（Arrange → Ungroup） |
 | Ctrl+L | **排列 → 锁定**（Arrange → Lock） |
 | Ctrl+Shift+L | **排列 → 解锁**（Arrange → Unlock） |
 | N | **排列 → 编辑节点**（Arrange → Edit nodes）（**节点编辑 (N)** 工具） |
