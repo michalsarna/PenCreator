@@ -75,7 +75,7 @@
 | **水平翻转**（Flip horizontal）、**垂直翻转**（Flip vertical） | | 镜像所选内容。 |
 | **顺时针旋转 90°**（Rotate 90° CW）、**逆时针旋转 90°**（Rotate 90° CCW） | | 将所选内容旋转四分之一圈。 |
 | **编组**（Group） | Ctrl+G | 将选中的形状组成一个编组。 |
-| **取消编组**（Ungroup） | Ctrl+Shift+G | 拆开编组。 |
+| **取消编组**（Ungroup） | Ctrl+Shift+G / Ctrl+U | 拆开编组。 |
 | **锁定**（Lock） | Ctrl+L | 锁定的形状无法移动或更改。 |
 | **解锁**（Unlock） | Ctrl+Shift+L | 重新释放它们。 |
 | **置于顶层**（Bring to front）、**置于底层**（Send to back） | | 改变形状在绘图中的顺序。 |

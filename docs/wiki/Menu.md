@@ -73,7 +73,7 @@ Większość pozycji działa na zaznaczonych kształtach; te same polecenia są 
 | **Odbij w poziomie**, **Odbij w pionie** | | Odbija zaznaczenie. |
 | **Obróć 90° w prawo**, **Obróć 90° w lewo** | | Obraca zaznaczenie o ćwierć obrotu. |
 | **Grupuj** | Ctrl+G | Robi jedną grupę z zaznaczonych kształtów. |
-| **Rozgrupuj** | Ctrl+Shift+G | Rozbija grupę. |
+| **Rozgrupuj** | Ctrl+Shift+G / Ctrl+U | Rozbija grupę. |
 | **Zablokuj** | Ctrl+L | Zablokowanych kształtów nie da się przesuwać ani zmieniać. |
 | **Odblokuj** | Ctrl+Shift+L | Zwalnia je. |
 | **Przesuń na wierzch**, **Przesuń na spód** | | Zmienia kolejność kształtów w rysunku. |

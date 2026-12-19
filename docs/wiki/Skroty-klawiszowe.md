@@ -23,7 +23,7 @@ Są pokazane obok pozycji menu (zobacz [Menu](Menu)). Przy pasku menu w oknie dz
 | Delete albo Backspace | **Edycja → Usuń** (z narzędziem **Edycja węzłów (N)** i zaznaczonymi węzłami: usuwa węzły) |
 | Ctrl+A | **Edycja → Zaznacz wszystko** |
 | Ctrl+G | **Rozmieść → Grupuj** |
-| Ctrl+Shift+G | **Rozmieść → Rozgrupuj** |
+| Ctrl+Shift+G / Ctrl+U | **Rozmieść → Rozgrupuj** |
 | Ctrl+L | **Rozmieść → Zablokuj** |
 | Ctrl+Shift+L | **Rozmieść → Odblokuj** |
 | N | **Rozmieść → Edytuj węzły** (narzędzie **Edycja węzłów (N)**) |

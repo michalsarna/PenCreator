@@ -25,7 +25,7 @@ Mac에서는 Ctrl이 Cmd입니다. 단축키는 편집기에서 작동하며(시
 | Delete 또는 Backspace | **편집 → 삭제**(Edit → Delete)(**노드 편집 (N)**(Node edit (N)) 도구에서 노드를 선택한 경우: 노드를 삭제) |
 | Ctrl+A | **편집 → 모두 선택**(Edit → Select all) |
 | Ctrl+G | **정렬 → 그룹**(Arrange → Group) |
-| Ctrl+Shift+G | **정렬 → 그룹 해제**(Arrange → Ungroup) |
+| Ctrl+Shift+G / Ctrl+U | **정렬 → 그룹 해제**(Arrange → Ungroup) |
 | Ctrl+L | **정렬 → 잠금**(Arrange → Lock) |
 | Ctrl+Shift+L | **정렬 → 잠금 해제**(Arrange → Unlock) |
 | N | **정렬 → 노드 편집**(Arrange → Edit nodes)(**노드 편집 (N)** 도구) |
