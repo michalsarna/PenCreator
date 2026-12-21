@@ -305,7 +305,15 @@ impl App {
             self.status = tr("Connect to the machine first (Device tab)").to_string();
             return;
         }
-        self.note_outside();
+        // Objects beside the work area: the person is asked first, and nothing is made or sent before *Continue*.
+        let (off, partly, several) = self.outside_objects();
+        if base_ui::area_note::ask_start(off, partly, several, from, &self.ed.outside_quiet) {
+            self.start_job_go(from);
+        }
+    }
+
+    /// Start the job at line `from`, once the person said so (or there was nothing to ask).
+    pub(crate) fn start_job_go(&mut self, from: usize) {
         let Some((all, secs)) = self.job_lines() else { return };
         let lines = match base_core::resume::plan(&all, from, self.safe_z(), 0.0) {
             Ok(l) => l,
@@ -631,7 +639,18 @@ mod tests {
             false
         };
         assert!(until(&mut a, 3.0, Box::new(|a| a.machine.connected)));
+        // An object beside the work area: asked first; Cancel starts nothing, Continue with the box ticked does and is not asked again.
+        let w = a.device.area.x;
+        a.scene.add(0, base_core::scene::Kind::Rect { w: 5.0, h: 5.0 }, base_core::geom::Xf::translate(w + 40.0, 10.0));
+        a.touch_rev();
         a.start_job();
+        assert_eq!(base_ui::area_note::asked().map(|(o, from)| (o.count, from)), Some((1, 0)));
+        assert_eq!(base_ui::area_note::answer(false, true, &mut a.ed.outside_quiet), None);
+        assert!(!a.machine.job_active() && !a.ed.outside_quiet.start, "Cancel");
+        a.start_job();
+        let from = base_ui::area_note::answer(true, true, &mut a.ed.outside_quiet).expect("Continue");
+        assert!(a.ed.outside_quiet.start);
+        a.start_job_go(from);
         let mut paused = false;
         assert!(until(&mut a, 10.0, Box::new(move |a| {
             if a.machine.barrier.is_some() {
