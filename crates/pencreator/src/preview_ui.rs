@@ -127,10 +127,11 @@ impl App {
         }
     }
 
-    /// Tell the person what the job leaves out beside its work area (nothing when all of it is on it).
+    /// Tell the person what the job leaves out beside its work area (nothing when all of it is on it, or when they asked not to be
+    /// told again for this project).
     pub(crate) fn note_outside(&self) {
         let (off, partly, several) = self.outside_objects();
-        base_ui::area_note::tell(off, partly, several);
+        base_ui::area_note::tell_job(off, partly, several, &self.ed.outside_quiet);
     }
 
     /// What the job is made of: the whole drawing, or with "Selection only" the shapes that are selected now.
@@ -616,6 +617,13 @@ mod tests {
         base_ui::area_note::tell(0, 0, false);
         a.preview_gcode();
         assert_eq!(base_ui::area_note::shown().map(|o| o.count), Some(2));
+        // Not again for this project in this session, when the person asked so; a new project is told again.
+        base_ui::area_note::tell(0, 0, false);
+        a.ed.outside_quiet.note = true;
+        a.preview_gcode();
+        assert_eq!(base_ui::area_note::shown(), None);
+        a.new_design();
+        assert_eq!(a.ed.outside_quiet, Default::default());
     }
 
     /// A click on the drawing beside the preview (or in another window) stops the animation; a click on the preview does not.
