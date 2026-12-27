@@ -97,7 +97,7 @@ Most entries work on the selected shapes; the same commands are in the right-cli
 
 | Entry | Key | What it does |
 |---|---|---|
-| **Grid**, **Snap to grid**, **Snap to objects** | | Switches (ticked when on): the grid on the work area, snapping to the grid, snapping to other shapes. |
+| **Grid**, **Snap to grid**, **Snap to objects** | | Switches (ticked when on): the grid on the work area, snapping to the grid (the secondary one too, when it is on), snapping to other shapes. |
 | **Zoom in** | Ctrl++ | Zooms in about the middle of the view. |
 | **Zoom out** | Ctrl+- | Zooms out. |
 | **Fit bed to window** | Ctrl+Shift+0 | Shows the whole work area. |
