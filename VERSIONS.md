@@ -2,6 +2,10 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.4.7 (not released yet)
+
+* **The connection over USB is not lost any more when a line takes a moment to go out** (Windows; baseCreator v4.0.4): a line had only 5 ms to be handed to the port, and when the driver needed longer the program took it for a lost connection, connected again and the job was gone (#303). Now a line has up to 3 seconds. When a connection really is lost, the console says why.
+
 ## v1.4.6
 
 * **Mirror image in the product preview** (baseCreator v4.0.2; the plugin of T-shirts and hoodies): the objects are shown turned over left to right, as a drawing cut mirrored for a heat press comes out on the garment. It is on in a new preview and can be switched off in the left column. In a project whose preview was arranged before, it is off, so the arrangement stays as it was.
