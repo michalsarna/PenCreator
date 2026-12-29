@@ -46,14 +46,14 @@ Po **Nowy** okno **Ustawienia projektu** (także **Plik → Ustawienia projektu�
 * **Importuj** przez **Plik → Importuj**: **Importuj obraz…**, **Importuj SVG…**, **Importuj Adobe Illustrator / PDF / EPS / VectorCraft…**, **Importuj DXF…**, **Importuj projekt LightBurn / MillMage…**, **Importuj projekt UGS…** albo importery i generatory wtyczek. Kształty są dodawane do rysunku, zaznaczone. Projekt UGS ustawia też puste warstwy dla swoich sposobów cięcia (kieszeń lub wypełnienie dostaje rysowanie **Wypełnienie liniami**, pozostałe **Kontur**).
 * **Clipart**: karta **Clipart** ma galerię obrazków do wstawienia, a **Wstawianie → Online clipart…** szuka w internecie.
 
-Tekst jest rysowany konturami czcionki (każda litera dookoła krawędzi), nie pojedynczymi liniami. Edycja, rozmieszczanie i obrazy są opisane na stronie [Narzędzia projektowe](Narzedzia-projektowe).
+Tekst jest rysowany konturami czcionki (każda litera dookoła krawędzi); żeby rysować go pojedynczymi liniami, ustaw **Rysowanie** jego warstwy na **Linia środka**. Edycja, rozmieszczanie i obrazy są opisane na stronie [Narzędzia projektowe](Narzedzia-projektowe).
 
 ## 4. Daj kształtom pisaki
 
 Nowe kształty trafiają na **aktywną warstwę**. Warstwa to pisak:
 
 1. Zaznacz kształty i kliknij kolor w rzędzie warstw pod obszarem roboczym: przechodzą na tę warstwę, a ona staje się aktywna. (Albo na karcie **Warstwy** wybierz warstwę i naciśnij **Umieść zaznaczone kształty na tej warstwie**.)
-2. Na karcie **Warstwy** ustaw warstwę: **Rysowanie** (**Kontur**, **Wypełnienie liniami**, **Wypełnienie i kontur** albo **Obraz**), **Pisak** (pisak z **Ploter → Biblioteka pisaków…**), **Szerokość pisaka**, **Prędkość**, linie wypełnienia i **Ile razy rysować**.
+2. Na karcie **Warstwy** ustaw warstwę: **Rysowanie** (**Kontur**, **Linia środka**, **Wypełnienie liniami**, **Wypełnienie i kontur** albo **Obraz**), **Pisak** (pisak z **Ploter → Biblioteka pisaków…**), **Szerokość pisaka**, **Prędkość**, linie wypełnienia i **Ile razy rysować**.
 3. Lista warstw to kolejność zadania (▲ / ▼ przesuwają warstwę). Warstwa bez zaznaczenia nie jest rysowana.
 
 Gdy następna warstwa wymaga innego pisaka, zadanie zatrzymuje się na zmianę. Wszystko o warstwach, pisakach i zmianach pisaka jest na stronie [Warstwy i pisaki](Warstwy-i-pisaki).

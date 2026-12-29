@@ -283,3 +283,5 @@
 282|En bevægelse gennem luften kan ikke gå uden om forbudszonen "{}" (den starter eller slutter i den)
 283|En linje tegnes gennem forbudszonen "{}"
 284|Tegningen er højere end emnets omkreds ({} mm)
+285|Midterlinje
+286|Én linje langs midten af de lukkede former, så tekst tegnes med enkelte streger. Åbne linjer tegnes, som de er.

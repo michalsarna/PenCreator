@@ -283,3 +283,5 @@
 282|Một lần di chuyển trên không không thể đi vòng vùng cấm "{}" (bắt đầu hoặc kết thúc trong đó)
 283|Một đường được vẽ xuyên qua vùng cấm "{}"
 284|Bản vẽ cao hơn chu vi phôi ({} mm)
+285|Đường giữa
+286|Một đường dọc giữa các hình kín, nên chữ được vẽ bằng nét đơn. Các đường hở được vẽ nguyên như vậy.

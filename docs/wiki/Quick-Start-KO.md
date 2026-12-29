@@ -48,14 +48,14 @@
 * **파일 → 가져오기**(File → Import)로 **가져옵니다**: **이미지 가져오기…**(Import image…), **SVG 가져오기…**(Import SVG…), **Adobe Illustrator / PDF / EPS / VectorCraft 가져오기…**(Import Adobe Illustrator / PDF / EPS / VectorCraft…), **DXF 가져오기…**(Import DXF…), **LightBurn / MillMage 프로젝트 가져오기…**(Import LightBurn / MillMage project…), **UGS 디자인 가져오기…**(Import UGS design…), 또는 플러그인의 가져오기 도구와 생성기. 도형은 선택된 상태로 도면에 추가됩니다. UGS 디자인은 절삭 방식에 맞는 빈 레이어도 준비합니다(포켓이나 채우기는 **선으로 채우기**(Fill with lines), 나머지는 **윤곽선**(Outline)이 됩니다).
 * **클립아트**: **클립아트**(Clipart) 탭에는 배치할 그림 갤러리가 있고, **삽입 → 온라인 클립아트…**(Insert → Online clipart…)는 인터넷에서 검색합니다.
 
-텍스트는 단선이 아니라 글꼴의 윤곽선(각 글자의 가장자리를 따라)으로 그려집니다. 편집, 배치, 그림에 대해서는 [디자인 도구](Design-Tools-KO)를 참조하십시오.
+텍스트는 글꼴의 윤곽선(각 글자의 가장자리를 따라)으로 그려집니다. 단선으로 그리려면 레이어의 **그리기**(Drawing)를 **중심선**(Centre line)으로 설정하십시오. 편집, 배치, 그림에 대해서는 [디자인 도구](Design-Tools-KO)를 참조하십시오.
 
 ## 4. 도형에 펜 지정
 
 새 도형은 **활성 레이어**(active layer)에 놓입니다. 레이어는 곧 펜입니다.
 
 1. 도형을 선택하고 작업 영역 아래 레이어 줄의 색을 클릭합니다. 도형이 그 레이어로 옮겨지고 그 레이어가 활성 레이어가 됩니다. (또는 **레이어**(Layers) 탭에서 레이어를 고르고 **선택한 도형을 이 레이어에 놓기**(Put the selected shapes on this layer)를 누릅니다.)
-2. **레이어** 탭에서 레이어를 설정합니다: **그리기**(Drawing)(**윤곽선**(Outline), **선으로 채우기**(Fill with lines), **채우기와 윤곽선**(Fill and outline) 또는 **그림**(Picture)), **펜**(Pen)(**플로터 → 펜 라이브러리…**(Plotter → Pen library…)의 펜), **펜 너비**(Pen width), **속도**(Speed), 채우기 선, **그리는 횟수**(Drawn times).
+2. **레이어** 탭에서 레이어를 설정합니다: **그리기**(Drawing)(**윤곽선**(Outline), **중심선**(Centre line), **선으로 채우기**(Fill with lines), **채우기와 윤곽선**(Fill and outline) 또는 **그림**(Picture)), **펜**(Pen)(**플로터 → 펜 라이브러리…**(Plotter → Pen library…)의 펜), **펜 너비**(Pen width), **속도**(Speed), 채우기 선, **그리는 횟수**(Drawn times).
 3. 레이어 목록은 작업 순서입니다(▲ / ▼로 레이어를 옮깁니다). 체크하지 않은 레이어는 그려지지 않습니다.
 
 다음 레이어에 다른 펜이 필요하면 작업이 멈추고 펜을 교체합니다. 레이어, 펜, 펜 교체에 관한 모든 내용은 [레이어와 펜](Layers-and-Pens-KO)에 있습니다.

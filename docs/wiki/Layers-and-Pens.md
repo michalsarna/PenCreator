@@ -36,7 +36,7 @@ Under the list are **Save preset…** and **Load preset** (see [Layer presets](#
 |---|---|
 | **Name** | The name of the layer. It is written into the G-code as a comment `(Layer: name)`, and is the variable `{layer_name}` of the G-code of a pen change. |
 | **Colour** | The colour of the shapes on the work area. It is part of the pen: two layers of different colours are two pens (see [Pen changes](#pen-changes)). |
-| **Drawing** | **Outline**, **Fill with lines**, **Fill and outline** or **Picture** (see below). |
+| **Drawing** | **Outline**, **Centre line**, **Fill with lines**, **Fill and outline** or **Picture** (see below). |
 | **Pen** | A pen of the [pen library](#the-pen-library), or **No pen chosen**. The **…** button opens the library. Choosing a pen sets the **Pen width** to the larger size of its mark. |
 | **Pen width** | The width of the line the pen makes, 0.01 … 20 mm. Without a pen of the library it is the thickness of the line in the preview. |
 | **Speed** | The speed of the pen on the paper, 1 … 100000 mm/min (the `F` of the `G1` moves). |
@@ -52,6 +52,7 @@ Under the settings a line explains the chosen drawing, and **Put the selected sh
 ## The kinds of drawing
 
 * **Outline**: the pen follows the lines of the shapes. Open lines work too.
+* **Centre line**: one line along the middle of the smaller width of every closed shape, so text in any font is drawn with single strokes instead of its outlines. A stroke ends half its width before the end of the shape; where strokes meet (the bar and the foot of a **T**) they stay straight; a dot becomes a dot of the pen. Each object is taken by itself, a hole in the same group stays a hole. Open lines are drawn as they are. Thin, even fonts look best; a big round or square shape has hardly any middle line.
 * **Fill with lines**: closed shapes are filled with parallel lines; holes stay empty.
 * **Fill and outline**: the fill first, then the outline over it, so the edge is clean.
 * **Picture**: a picture (bitmap) on the layer is drawn with lines: **Dithered rows** (every row of the dithered picture is drawn where it is dark), **Dots** (a dot for every dark cell) or **Hatching by tone** (crossed hatching: the darker the picture, the more directions of lines). The other shapes of such a layer are drawn as outlines. A picture that is put on a layer switches that layer to **Picture** once; you can change it back.

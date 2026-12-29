@@ -16,10 +16,12 @@ pub enum Draw {
     OutlineAndFill,
     /// A picture on the layer is drawn with lines (see `PictureMethod`).
     Picture,
+    /// One line along the middle of the closed shapes (see `centre_line`).
+    CentreLine,
 }
 
 impl Draw {
-    pub const ALL: [Draw; 4] = [Draw::Outline, Draw::Fill, Draw::OutlineAndFill, Draw::Picture];
+    pub const ALL: [Draw; 5] = [Draw::Outline, Draw::CentreLine, Draw::Fill, Draw::OutlineAndFill, Draw::Picture];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -27,6 +29,7 @@ impl Draw {
             Draw::Fill => "Fill with lines",
             Draw::OutlineAndFill => "Fill and outline",
             Draw::Picture => "Picture",
+            Draw::CentreLine => "Centre line",
         }
     }
 
@@ -36,6 +39,7 @@ impl Draw {
             Draw::Fill => "Closed shapes are filled with parallel lines; holes stay empty.",
             Draw::OutlineAndFill => "The fill first, then the outline over it, so the edge is clean.",
             Draw::Picture => "A picture on the layer is drawn with lines: dithered rows, dots, or crossed hatching by tone.",
+            Draw::CentreLine => "One line along the middle of the closed shapes, so text is drawn with single strokes. Open lines are drawn as they are.",
         }
     }
 

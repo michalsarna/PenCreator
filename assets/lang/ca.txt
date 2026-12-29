@@ -283,3 +283,5 @@
 282|Un moviment per l'aire no pot envoltar la zona prohibida "{}" (comença o acaba dins)
 283|Es dibuixa una línia a través de la zona prohibida "{}"
 284|El dibuix és més alt que el perímetre de la peça ({} mm)
+285|Línia central
+286|Una línia pel mig de les formes tancades, de manera que el text es dibuixa amb traços simples. Les línies obertes es dibuixen tal com són.

@@ -283,3 +283,5 @@
 282|Gib po zraku ne more obiti prepovedane cone »{}« (začne ali konča se v njej)
 283|Črta je narisana skozi prepovedano cono »{}«
 284|Risba je višja od oboda obdelovanca ({} mm)
+285|Srednja črta
+286|Ena črta po sredini zaprtih oblik, zato se besedilo riše z enojnimi potezami. Odprte črte se narišejo take, kot so.

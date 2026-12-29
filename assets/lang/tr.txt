@@ -283,3 +283,5 @@
 282|Havadaki bir hareket "{}" yasak bölgesinin etrafından dolaşamıyor (içinde başlıyor veya bitiyor)
 283|"{}" yasak bölgesinin içinden bir çizgi çiziliyor
 284|Çizim iş parçasının çevresinden ({} mm) yüksek
+285|Orta çizgi
+286|Kapalı şekillerin ortasından geçen tek çizgi; böylece metin tek çizgilerle çizilir. Açık çizgiler olduğu gibi çizilir.

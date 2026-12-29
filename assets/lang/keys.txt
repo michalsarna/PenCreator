@@ -283,3 +283,5 @@
 282	A move through the air cannot go round the no-go zone "{}" (it starts or ends in it)
 283	A line is drawn through the no-go zone "{}"
 284	The drawing is higher than the way round the workpiece ({} mm)
+285	Centre line
+286	One line along the middle of the closed shapes, so text is drawn with single strokes. Open lines are drawn as they are.

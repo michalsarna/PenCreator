@@ -2,6 +2,10 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.4.8 (not released yet)
+
+* **Centre line, a new way of drawing a layer** (#301): the pen draws one line along the middle of the smaller width of every closed shape, so text in any font is drawn with single strokes instead of its outlines. Choose it in **Layers → Drawing**. Where strokes meet, as in a **T**, they stay straight; dots are drawn as dots; open lines stay as they are.
+
 ## v1.4.7
 
 * **The connection over USB is not lost any more when a line takes a moment to go out** (Windows; baseCreator v4.0.4): a line had only 5 ms to be handed to the port, and when the driver needed longer the program took it for a lost connection, connected again and the job was gone (#303). Now a line has up to 3 seconds. When a connection really is lost, the console says why.
