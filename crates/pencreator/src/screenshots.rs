@@ -681,3 +681,39 @@ fn the_work_goes_on_while_the_window_is_not_drawn() {
     assert!(cmds.contains(&egui::ViewportCommand::CancelClose) && a.quitting, "unsaved work is not lost: {cmds:?}");
     assert!(a.machine.reconnect_at.is_none(), "the machine is looked after");
 }
+
+/// The picture of the wiki about the centre line: `cargo test -p pencreator render_centre_line -- --ignored --nocapture`.
+#[test]
+#[ignore = "writes docs/screenshots; run explicitly"]
+fn render_centre_line() {
+    use base_core::{geom::Xf, scene::Kind, text::TextData};
+    let mut h: Shot = Harness::builder().with_accessibility_check(false).with_size([1280.0, 800.0]).build_ui_state(
+        |ui, state: &mut Option<App>| {
+            let a = state.get_or_insert_with(|| App::build(ui.ctx(), None, false));
+            a.draw(ui);
+        },
+        None,
+    );
+    h.run_steps(2);
+    let a = app(&mut h);
+    a.devices.clear();
+    let mut plotter = crate::device::Device::dummy();
+    plotter.name = "A4 plotter".into();
+    a.devices.push(plotter);
+    a.start_sel = 0;
+    demo_job(a);
+    a.scene = Default::default();
+    a.layers[0].name = "First text".into();
+    a.layers[1].name = "Second text".into();
+    a.view.show_travel = false;
+    a.layers[1].draw = crate::layers::Draw::CentreLine;
+    for (layer, y) in [(0, 45.0), (1, 105.0)] {
+        a.scene.add(layer, Kind::Text(TextData { text: "This is the time".into(), size: 34.0, ..Default::default() }), Xf::translate(15.0, y));
+    }
+    a.touch_rev();
+    a.side_tab = crate::SideTab::Layers;
+    a.ed.active_layer = 1;
+    a.open_preview();
+    h.run_steps(20);
+    save(&mut h, "16-centre-line.png");
+}

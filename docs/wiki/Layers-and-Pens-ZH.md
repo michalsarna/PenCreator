@@ -59,6 +59,8 @@
 * **填充并描边**（Fill and outline）：先填充，再在其上绘制轮廓，使边缘干净。
 * **图片**（Picture）：图层上的图片（位图）用线条绘制：**抖动行**（Dithered rows）（抖动后图片的每一行在暗处绘制）、**点**（Dots）（每个暗单元画一个点）或 **按色调排线**（Hatching by tone）（交叉排线：图片越暗，线条方向越多）。这种图层上的其他形状按轮廓绘制。图片放到某个图层上时，会将该图层切换为 **图片** 一次；你可以再改回来。
 
+![同一段文字：轮廓（黑色）与中心线（红色）](https://raw.githubusercontent.com/michalsarna/PenCreator/main/docs/screenshots/16-centre-line.png)
+
 在其他绘制方式的图层上，图片不会被绘制：预览和状态行会提示 *图层上的图片无法绘制：请先将其描摹为线条*（picture(s) on the layers cannot be drawn: trace them to lines first）（**排列 → 描摹图像…**（Arrange → Trace image…））。
 
 填充先于轮廓绘制，并且一个图层的线条会按缩短抬笔移动的顺序排列。很小的间距会产生大量线条：一个作业最多生成 200 000 条填充线，其余的填充会被省略，并有警告提示。

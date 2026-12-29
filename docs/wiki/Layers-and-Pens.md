@@ -57,6 +57,8 @@ Under the settings a line explains the chosen drawing, and **Put the selected sh
 * **Fill and outline**: the fill first, then the outline over it, so the edge is clean.
 * **Picture**: a picture (bitmap) on the layer is drawn with lines: **Dithered rows** (every row of the dithered picture is drawn where it is dark), **Dots** (a dot for every dark cell) or **Hatching by tone** (crossed hatching: the darker the picture, the more directions of lines). The other shapes of such a layer are drawn as outlines. A picture that is put on a layer switches that layer to **Picture** once; you can change it back.
 
+![The same text as an outline (black) and with the centre line (red)](https://raw.githubusercontent.com/michalsarna/PenCreator/main/docs/screenshots/16-centre-line.png)
+
 On a layer with another drawing a picture is not drawn: the preview and the status line say *picture(s) on the layers cannot be drawn: trace them to lines first* (**Arrange → Trace image…**).
 
 The fill is drawn before the outlines, and the lines of a layer are put in an order that shortens the moves with the pen up. A very small gap makes a huge number of lines: a job makes at most 200 000 fill lines, the rest of the fill is left out and a warning says so.

@@ -57,6 +57,8 @@ Pod ustawieniami jest zdanie objaśniające wybrany sposób rysowania, a **Umie�
 * **Wypełnienie i kontur**: najpierw wypełnienie, potem kontur na nim, więc krawędź jest czysta.
 * **Obraz**: obraz (bitmapa) na warstwie jest rysowany liniami: **Rastrowane wiersze** (każdy wiersz rastrowanego obrazu jest rysowany tam, gdzie jest ciemny), **Kropki** (kropka w każdej ciemnej komórce) albo **Kreskowanie według tonu** (kreskowanie krzyżowe: im ciemniejszy obraz, tym więcej kierunków linii). Pozostałe kształty takiej warstwy są rysowane jako kontury. Obraz położony na warstwie raz przełącza ją na **Obraz**; można to zmienić z powrotem.
 
+![Ten sam tekst jako kontur (czarny) i z linią środka (czerwony)](https://raw.githubusercontent.com/michalsarna/PenCreator/main/docs/screenshots/16-centre-line.png)
+
 Na warstwie z innym sposobem rysowania obraz nie jest rysowany: podgląd i pasek stanu mówią *Obrazów na warstwach (…) nie można narysować: najpierw zamień je na linie* (**Rozmieść → Wektoryzacja obrazu…**).
 
 Wypełnienie jest rysowane przed konturami, a linie warstwy są ustawiane w kolejności, która skraca ruchy z podniesionym pisakiem. Bardzo mały odstęp daje ogromną liczbę linii: zadanie robi najwyżej 200 000 linii wypełnienia, reszta wypełnienia jest pomijana, a ostrzeżenie o tym mówi.
