@@ -283,3 +283,5 @@
 282|Hreyfing í lofti kemst ekki fram hjá bannsvæðinu „{}“ (hún byrjar eða endar í því)
 283|Lína er dregin í gegnum bannsvæðið „{}“
 284|Teikningin er hærri en ummál vinnustykkisins ({} mm)
+285|Miðlína
+286|Ein lína eftir miðju lokuðu formanna, svo texti er teiknaður með einföldum strikum. Opnar línur eru teiknaðar eins og þær eru.

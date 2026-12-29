@@ -3,7 +3,7 @@
 //! The moves are in the coordinates of the work area: X to the right, Y away from you (the drawing is turned over, as
 //! the scene counts Y downwards).
 use crate::device::{Device, Lift, Origin};
-use crate::layers::{PenLayer, PictureMethod};
+use crate::layers::{Draw, PenLayer, PictureMethod};
 use crate::pens::PenLibrary;
 use crate::warn::Warn;
 use base_core::geom::{Polyline, Pt};
@@ -647,6 +647,18 @@ fn run_layers(g: &mut Gen, scene: &Scene, layers: &[PenLayer], dev: &Device) {
                 line.push(Stroke { pts, closed: o.closed });
             }
         }
+        if l.draw == Draw::CentreLine {
+            let shapes: Vec<&Shape> = scene.shapes.iter().filter(|s| s.layer == li && !matches!(s.kind, Kind::Image(_))).collect();
+            let middle = crate::centre_line::of_shapes(&shapes, l.pen_width).into_iter().map(|p| (p, true));
+            // What encloses nothing has no middle: open lines are drawn as they are.
+            for (p, turn) in middle.chain(outlines.iter().filter(|o| !crate::centre_line::has_area(o)).map(|o| (o.clone(), false))) {
+                let mut pts: Vec<P2> = p.pts.iter().map(|q| [q.x, if turn { dev.area.y - q.y } else { q.y }]).collect();
+                if p.closed {
+                    pts.push(pts[0]);
+                }
+                line.push(Stroke { pts, closed: p.closed });
+            }
+        }
         // A knife cuts outlines only, the holes before the parts round them.
         if let Some(knife) = dev.knife {
             if !fill.is_empty() {
@@ -1004,7 +1016,7 @@ pub fn to_gcode_info(prog: &Program, dev: &Device, layers: &[PenLayer], pens: &P
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::layers::{default_layers, Draw};
+    use crate::layers::default_layers;
     use base_core::geom::Xf;
 
     fn square(scene: &mut Scene, layer: usize, x: f64, y: f64, s: f64) {
@@ -1192,6 +1204,28 @@ mod tests {
         layers[0].cross_hatch = true;
         let p = generate(&scene, &layers, &Device::dummy());
         assert!((drawn(&p) - 600.0).abs() < 1.0, "{}", drawn(&p));
+    }
+
+    /// A bar is one line along its middle; a line of its own on the layer stays, and a hole in a group is a hole.
+    #[test]
+    fn the_centre_line_is_drawn_once_in_the_middle_and_open_lines_stay() {
+        let (dev, mut layers) = (Device::default(), default_layers());
+        layers[0].draw = Draw::CentreLine;
+        let mut s = Scene::default();
+        s.add(0, Kind::Rect { w: 50.0, h: 10.0 }, Xf::translate(20.0, 30.0));
+        let b = s.shapes[0].bounds().unwrap();
+        s.add(0, Kind::Path(vec![Polyline::new(vec![Pt::new(100.0, 40.0), Pt::new(120.0, 40.0)], false)]), Xf::IDENTITY);
+        let p = generate(&s, &layers, &dev);
+        assert!(p.warnings.is_empty());
+        let moves: Vec<&Move> = p.moves.iter().filter(|m| m.kind == MoveKind::Draw).collect();
+        assert_eq!(moves.len(), 2, "{moves:?}");
+        let middle = dev.area.y - (b.min.y + b.max.y) / 2.0;
+        let bar = moves.iter().find(|m| m.from[0].min(m.to[0]) < 90.0).unwrap();
+        assert!((bar.from[1] - middle).abs() < 0.05 && (bar.to[1] - middle).abs() < 0.05, "{bar:?}");
+        assert!((drawn(&p) - 60.0).abs() < 0.5, "40 mm of the bar and the 20 mm of the line: {}", drawn(&p));
+        // A project with the choice comes back with it.
+        let back: PenLayer = serde_json::from_str(&serde_json::to_string(&layers[0]).unwrap()).unwrap();
+        assert_eq!(back.draw, Draw::CentreLine);
     }
 
     #[test]

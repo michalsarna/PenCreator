@@ -46,14 +46,14 @@ After **New** the window **Project setup** (also **File → Project setup…**) 
 * **Import** with **File → Import**: **Import image…**, **Import SVG…**, **Import Adobe Illustrator / PDF / EPS / VectorCraft…**, **Import DXF…**, **Import LightBurn / MillMage project…**, **Import UGS design…**, or the importers and generators of plugins. The shapes are added to the drawing, selected. A UGS design also sets up the empty layers for its ways of cutting (a pocket or a fill becomes **Fill with lines**, the others **Outline**).
 * **Clipart**: the **Clipart** tab has a gallery of pictures to place, and **Insert → Online clipart…** searches the internet.
 
-Text is drawn as the outlines of the font (each letter round its edge), not with single lines. See [Design Tools](Design-Tools) for editing, arranging and pictures.
+Text is drawn as the outlines of the font (each letter round its edge); set the **Drawing** of its layer to **Centre line** to draw it with single lines. See [Design Tools](Design-Tools) for editing, arranging and pictures.
 
 ## 4. Give the shapes their pens
 
 New shapes go on the **active layer**. A layer is a pen:
 
 1. Select shapes and click a colour in the row of layers under the work area: they move to that layer, and it becomes the active one. (Or, on the **Layers** tab, choose the layer and press **Put the selected shapes on this layer**.)
-2. On the **Layers** tab set the layer: **Drawing** (**Outline**, **Fill with lines**, **Fill and outline** or **Picture**), **Pen** (a pen of **Plotter → Pen library…**), **Pen width**, **Speed**, the fill lines and **Drawn times**.
+2. On the **Layers** tab set the layer: **Drawing** (**Outline**, **Centre line**, **Fill with lines**, **Fill and outline** or **Picture**), **Pen** (a pen of **Plotter → Pen library…**), **Pen width**, **Speed**, the fill lines and **Drawn times**.
 3. The list of layers is the order of the job (▲ / ▼ move a layer). A layer that is not ticked is not drawn.
 
 When the next layer needs another pen, the job stops for the change. Everything about layers, pens and pen changes is on [Layers and Pens](Layers-and-Pens).

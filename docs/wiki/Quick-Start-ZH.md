@@ -48,14 +48,14 @@
 * **导入**：使用 **文件 → 导入**（File → Import）：**导入图像…**（Import image…）、**导入 SVG…**（Import SVG…）、**导入 Adobe Illustrator / PDF / EPS / VectorCraft…**（Import Adobe Illustrator / PDF / EPS / VectorCraft…）、**导入 DXF…**（Import DXF…）、**导入 LightBurn / MillMage 项目…**（Import LightBurn / MillMage project…）、**导入 UGS 设计…**（Import UGS design…），或者插件提供的导入器和生成器。形状会被添加到绘图中并处于选中状态。UGS 设计还会为其加工方式设置空图层（挖槽或填充会变为 **用线条填充**（Fill with lines），其他的变为 **轮廓**（Outline））。
 * **剪贴画**：**剪贴画** 标签页有一个可放置的图片库，**插入 → 在线剪贴画…**（Insert → Online clipart…）可在互联网上搜索。
 
-文本按字体轮廓绘制（每个字母沿其边缘绘制），而不是用单线绘制。有关编辑、排列和图片，请参见[设计工具](Design-Tools-ZH)。
+文本按字体轮廓绘制（每个字母沿其边缘绘制）；将其图层的 **绘制方式**（Drawing）设为 **中心线**（Centre line），即可用单线绘制。有关编辑、排列和图片，请参见[设计工具](Design-Tools-ZH)。
 
 ## 4. 为形状指定笔
 
 新形状会放到 **当前图层**（active layer）上。一个图层就是一支笔：
 
 1. 选中形状，然后单击工作区下方图层行中的某个颜色：形状会移到该图层，该图层也会成为当前图层。（或者在 **图层** 标签页中选择图层，然后按 **将选中的形状放到此图层**（Put the selected shapes on this layer）。）
-2. 在 **图层** 标签页中设置图层：**绘制方式**（Drawing）（**轮廓**（Outline）、**用线条填充**（Fill with lines）、**填充并描边**（Fill and outline）或 **图片**（Picture））、**笔**（Pen）（来自 **绘图仪 → 笔库…**（Plotter → Pen library…）的笔）、**笔宽**（Pen width）、**速度**（Speed）、填充线和 **绘制次数**（Drawn times）。
+2. 在 **图层** 标签页中设置图层：**绘制方式**（Drawing）（**轮廓**（Outline）、**中心线**（Centre line）、**用线条填充**（Fill with lines）、**填充并描边**（Fill and outline）或 **图片**（Picture））、**笔**（Pen）（来自 **绘图仪 → 笔库…**（Plotter → Pen library…）的笔）、**笔宽**（Pen width）、**速度**（Speed）、填充线和 **绘制次数**（Drawn times）。
 3. 图层列表就是作业的顺序（▲ / ▼ 移动图层）。未勾选的图层不会被绘制。
 
 当下一个图层需要另一支笔时，作业会停下来等待换笔。有关图层、笔和换笔的全部内容，请参见[图层与笔](Layers-and-Pens-ZH)。

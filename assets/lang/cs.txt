@@ -283,3 +283,5 @@
 282|Pohyb vzduchem nemůže objet zakázanou zónu „{}“ (začíná nebo končí v ní)
 283|Čára se kreslí přes zakázanou zónu „{}“
 284|Kresba je vyšší než obvod obrobku ({} mm)
+285|Střední čára
+286|Jedna čára středem uzavřených tvarů, takže text se kreslí jednoduchými tahy. Otevřené čáry se kreslí tak, jak jsou.

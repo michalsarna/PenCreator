@@ -283,3 +283,5 @@
 282|Gerakan di udara tidak dapat memutari zona terlarang "{}" (dimulai atau berakhir di dalamnya)
 283|Sebuah garis digambar melewati zona terlarang "{}"
 284|Desain lebih tinggi dari keliling benda kerja ({} mm)
+285|Garis tengah
+286|Satu garis di sepanjang tengah bentuk tertutup, sehingga teks digambar dengan goresan tunggal. Garis terbuka digambar apa adanya.

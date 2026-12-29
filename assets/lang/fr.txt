@@ -283,3 +283,5 @@
 282|Un déplacement en l'air ne peut pas contourner la zone interdite « {} » (il commence ou finit dedans)
 283|Une ligne est tracée à travers la zone interdite « {} »
 284|Le dessin est plus haut que le tour de la pièce ({} mm)
+285|Ligne médiane
+286|Une ligne au milieu des formes fermées : le texte est tracé en traits simples. Les lignes ouvertes sont tracées telles quelles.

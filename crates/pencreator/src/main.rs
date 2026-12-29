@@ -1,6 +1,7 @@
 //! PenCreator: design and prepare drawings for pen plotters. It looks like LightCreator (the window frame, the menus, the
 //! control and status bars, the tool palette, the Properties tab, the colour schemes and the languages come from
 //! baseCreator). It adds devices (with cameras), layers that are pens, fill lines, a plot preview and G-code.
+mod centre_line;
 mod add_device_ui;
 mod autosave_glue;
 mod camera_glue;

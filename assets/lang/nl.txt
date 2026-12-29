@@ -283,3 +283,5 @@
 282|Een beweging door de lucht kan niet om de verboden zone "{}" heen (ze begint of eindigt erin)
 283|Er wordt een lijn door de verboden zone "{}" getekend
 284|De tekening is hoger dan de omtrek van het werkstuk ({} mm)
+285|Middellijn
+286|Eén lijn door het midden van de gesloten vormen, zodat tekst met enkele streken wordt getekend. Open lijnen worden getekend zoals ze zijn.

@@ -204,8 +204,8 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "base-core"
-version = "4.0.4"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.4#81aae4ec914fa3d48d75daf3a4cbc79d1ca63555"
+version = "4.0.5"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.5#69fec75a4413b44d599a8ac45c06b0c76b12d62c"
 dependencies = [
  "argon2",
  "base64",
@@ -231,8 +231,8 @@ dependencies = [
 
 [[package]]
 name = "base-ui"
-version = "4.0.4"
-source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.4#81aae4ec914fa3d48d75daf3a4cbc79d1ca63555"
+version = "4.0.5"
+source = "git+https://github.com/michalsarna/baseCreator?tag=v4.0.5#69fec75a4413b44d599a8ac45c06b0c76b12d62c"
 dependencies = [
  "arboard",
  "base-core",
@@ -932,6 +932,15 @@ name = "data-url"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be1e0bca6c3637f992fc1cc7cbc52a78c1ef6db076dbf1059c4323d6a2048376"
+
+[[package]]
+name = "delaunator"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e1ee323c1275374f7e612d3724d12707079fb6a2117349fe144def656f5a880"
+dependencies = [
+ "robust",
+]
 
 [[package]]
 name = "digest"
@@ -3158,10 +3167,11 @@ checksum = "19b17cddbe7ec3f8bc800887bab5e717348c95ea2ca0b1bf0837fb964dc67099"
 
 [[package]]
 name = "pencreator"
-version = "1.4.7"
+version = "1.4.8"
 dependencies = [
  "base-core",
  "base-ui",
+ "delaunator",
  "eframe",
  "egui",
  "egui_kittest",
@@ -3663,6 +3673,12 @@ dependencies = [
  "untrusted",
  "windows-sys 0.52.0",
 ]
+
+[[package]]
+name = "robust"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e27ee8bb91ca0adcf0ecb116293afa12d393f9c2b9b9cd54d33e8078fe19839"
 
 [[package]]
 name = "ron"

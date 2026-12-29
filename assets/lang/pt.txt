@@ -283,3 +283,5 @@
 282|Um movimento pelo ar não pode contornar a zona proibida "{}" (começa ou acaba dentro dela)
 283|Uma linha é desenhada através da zona proibida "{}"
 284|O desenho é mais alto do que o perímetro da peça ({} mm)
+285|Linha central
+286|Uma linha pelo meio das formas fechadas, para que o texto seja desenhado com traços simples. As linhas abertas são desenhadas como estão.

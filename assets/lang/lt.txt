@@ -283,3 +283,5 @@
 282|Judesys ore negali apeiti draudžiamos zonos „{}“ (jis prasideda arba baigiasi joje)
 283|Linija brėžiama per draudžiamą zoną „{}“
 284|Brėžinys aukštesnis už ruošinio apimtį ({} mm)
+285|Vidurio linija
+286|Viena linija per uždarų figūrų vidurį, todėl tekstas piešiamas pavieniais brūkšniais. Atviros linijos piešiamos tokios, kokios yra.

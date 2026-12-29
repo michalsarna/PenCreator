@@ -36,7 +36,7 @@ Pod listą są **Zapisz preset…** i **Wczytaj preset** (zobacz [Presety warstw
 |---|---|
 | **Nazwa** | Nazwa warstwy. Trafia do G-code jako komentarz `(Layer: nazwa)` i jest zmienną `{layer_name}` w G-code zmiany pisaka. |
 | **Kolor** | Kolor kształtów na obszarze roboczym. Jest częścią pisaka: dwie warstwy w różnych kolorach to dwa pisaki (zobacz [Zmiany pisaka](#zmiany-pisaka)). |
-| **Rysowanie** | **Kontur**, **Wypełnienie liniami**, **Wypełnienie i kontur** albo **Obraz** (zobacz niżej). |
+| **Rysowanie** | **Kontur**, **Linia środka**, **Wypełnienie liniami**, **Wypełnienie i kontur** albo **Obraz** (zobacz niżej). |
 | **Pisak** | Pisak z [biblioteki pisaków](#biblioteka-pisaków) albo **Nie wybrano pisaka**. Przycisk **…** otwiera bibliotekę. Wybór pisaka ustawia **Szerokość pisaka** na większy wymiar jego śladu. |
 | **Szerokość pisaka** | Szerokość linii, którą robi pisak, 0,01 … 20 mm. Bez pisaka z biblioteki to grubość linii w podglądzie. |
 | **Prędkość** | Prędkość pisaka na papierze, 1 … 100000 mm/min (`F` ruchów `G1`). |
@@ -52,9 +52,12 @@ Pod ustawieniami jest zdanie objaśniające wybrany sposób rysowania, a **Umie�
 ## Sposoby rysowania
 
 * **Kontur**: pisak idzie po liniach kształtów. Działają też linie otwarte.
+* **Linia środka**: jedna linia przez środek mniejszej szerokości każdego zamkniętego kształtu, więc tekst dowolną czcionką jest rysowany pojedynczymi kreskami zamiast konturów. Kreska kończy się pół swojej szerokości przed końcem kształtu; tam, gdzie kreski się spotykają (poprzeczka i nóżka litery **T**), zostają proste; kropka staje się kropką pisaka. Każdy obiekt jest liczony osobno, a otwór w tej samej grupie zostaje otworem. Otwarte linie są rysowane tak, jak są. Najlepiej wyglądają czcionki cienkie i równej grubości; duży okrągły lub kwadratowy kształt prawie nie ma linii środka.
 * **Wypełnienie liniami**: kształty zamknięte są wypełniane równoległymi liniami; otwory zostają puste.
 * **Wypełnienie i kontur**: najpierw wypełnienie, potem kontur na nim, więc krawędź jest czysta.
 * **Obraz**: obraz (bitmapa) na warstwie jest rysowany liniami: **Rastrowane wiersze** (każdy wiersz rastrowanego obrazu jest rysowany tam, gdzie jest ciemny), **Kropki** (kropka w każdej ciemnej komórce) albo **Kreskowanie według tonu** (kreskowanie krzyżowe: im ciemniejszy obraz, tym więcej kierunków linii). Pozostałe kształty takiej warstwy są rysowane jako kontury. Obraz położony na warstwie raz przełącza ją na **Obraz**; można to zmienić z powrotem.
+
+![Ten sam tekst jako kontur (czarny) i z linią środka (czerwony)](https://raw.githubusercontent.com/michalsarna/PenCreator/main/docs/screenshots/16-centre-line.png)
 
 Na warstwie z innym sposobem rysowania obraz nie jest rysowany: podgląd i pasek stanu mówią *Obrazów na warstwach (…) nie można narysować: najpierw zamień je na linie* (**Rozmieść → Wektoryzacja obrazu…**).
 

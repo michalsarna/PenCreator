@@ -283,3 +283,5 @@
 282|Pokret kroz zrak ne može zaobići zabranjenu zonu „{}” (počinje ili se završava u njoj)
 283|Linija se crta kroz zabranjenu zonu „{}”
 284|Crtež je viši od obima radnog predmeta ({} mm)
+285|Srednja linija
+286|Jedna linija po sredini zatvorenih oblika, pa se tekst crta jednostrukim potezima. Otvorene linije crtaju se kakve jesu.
