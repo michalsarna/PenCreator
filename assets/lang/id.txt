@@ -285,3 +285,4 @@
 284|Desain lebih tinggi dari keliling benda kerja ({} mm)
 285|Garis tengah
 286|Satu garis di sepanjang tengah bentuk tertutup, sehingga teks digambar dengan goresan tunggal. Garis terbuka digambar apa adanya.
+287|Klik {} di atas area kerja untuk melihat garis-garis ini di sana.

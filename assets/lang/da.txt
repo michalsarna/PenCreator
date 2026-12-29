@@ -285,3 +285,4 @@
 284|Tegningen er højere end emnets omkreds ({} mm)
 285|Midterlinje
 286|Én linje langs midten af de lukkede former, så tekst tegnes med enkelte streger. Åbne linjer tegnes, som de er.
+287|Klik på {} over arbejdsområdet for at se disse linjer på det.

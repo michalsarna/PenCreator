@@ -2,6 +2,10 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.4.9 (not released yet)
+
+* **Layers tab:** under **Drawing** a hint says that **Toolpaths** above the work area shows the lines of the fill, the centre line or the picture on the work area. It is shown for these ways of drawing while the toolpaths are off.
+
 ## v1.4.8
 
 * **Centre line, a new way of drawing a layer** (#301): the pen draws one line along the middle of the smaller width of every closed shape, so text in any font is drawn with single strokes instead of its outlines. Choose it in **Layers → Drawing**. Where strokes meet, as in a **T**, they stay straight; dots are drawn as dots; open lines stay as they are.

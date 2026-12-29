@@ -285,3 +285,4 @@
 284|Crtež je viši od obima radnog predmeta ({} mm)
 285|Srednja linija
 286|Jedna linija po sredini zatvorenih oblika, pa se tekst crta jednostrukim potezima. Otvorene linije crtaju se kakve jesu.
+287|Kliknite na {} iznad radnog područja da na njemu vidite ove linije.

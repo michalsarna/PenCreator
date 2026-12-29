@@ -285,3 +285,4 @@
 284|Tá an líníocht níos airde ná imfhálú an phíosa oibre ({} mm)
 285|Lárlíne
 286|Líne amháin feadh lár na gcruthanna dúnta, ionas go dtarraingítear téacs le stríoca aonair. Tarraingítear línte oscailte mar atá siad.
+287|Cliceáil ar {} os cionn an limistéir oibre chun na línte seo a fheiceáil air.

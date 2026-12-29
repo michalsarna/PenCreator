@@ -285,3 +285,4 @@
 284|El dibujo es más alto que el contorno de la pieza ({} mm)
 285|Línea central
 286|Una línea por el centro de las formas cerradas, de modo que el texto se dibuja con trazos simples. Las líneas abiertas se dibujan tal como son.
+287|Haga clic en {} encima del área de trabajo para ver en ella estas líneas.

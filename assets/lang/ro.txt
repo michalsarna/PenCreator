@@ -285,3 +285,4 @@
 284|Desenul este mai înalt decât circumferința piesei ({} mm)
 285|Linie mediană
 286|O linie prin mijlocul formelor închise, astfel încât textul este desenat cu trăsături simple. Liniile deschise sunt desenate așa cum sunt.
+287|Faceți clic pe {} deasupra zonei de lucru pentru a vedea aceste linii pe ea.
