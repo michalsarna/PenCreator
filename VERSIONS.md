@@ -5,6 +5,7 @@ Each release gets the next version number. Newest first.
 ## v1.4.8 (not released yet)
 
 * **Centre line, a new way of drawing a layer** (#301): the pen draws one line along the middle of the smaller width of every closed shape, so text in any font is drawn with single strokes instead of its outlines. Choose it in **Layers → Drawing**. Where strokes meet, as in a **T**, they stay straight; dots are drawn as dots; open lines stay as they are.
+* **The name of the selected layer can be read in every colour scheme** (baseCreator v4.0.5): it was written in the accent colour on a fill of the same colour, red on red for example. The colour of a layer has a line round it now, so a dark one is seen on a dark panel.
 
 ## v1.4.7
 
