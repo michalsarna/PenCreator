@@ -285,3 +285,4 @@
 284|De tekening is hoger dan de omtrek van het werkstuk ({} mm)
 285|Middellijn
 286|Eén lijn door het midden van de gesloten vormen, zodat tekst met enkele streken wordt getekend. Open lijnen worden getekend zoals ze zijn.
+287|Klik op {} boven het werkgebied om deze lijnen daar te zien.

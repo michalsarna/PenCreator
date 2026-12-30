@@ -285,3 +285,4 @@
 284|A rajz magasabb, mint a munkadarab kerülete ({} mm)
 285|Középvonal
 286|Egy vonal a zárt alakzatok közepén, így a szöveg egyszerű vonásokkal rajzolódik. A nyitott vonalak úgy rajzolódnak, ahogy vannak.
+287|Kattintson a munkaterület fölött erre: {}, hogy ott lássa ezeket a vonalakat.

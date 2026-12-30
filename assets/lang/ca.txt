@@ -285,3 +285,4 @@
 284|El dibuix és més alt que el perímetre de la peça ({} mm)
 285|Línia central
 286|Una línia pel mig de les formes tancades, de manera que el text es dibuixa amb traços simples. Les línies obertes es dibuixen tal com són.
+287|Feu clic a {} damunt de l'àrea de treball per veure-hi aquestes línies.

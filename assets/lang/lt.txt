@@ -285,3 +285,4 @@
 284|Brėžinys aukštesnis už ruošinio apimtį ({} mm)
 285|Vidurio linija
 286|Viena linija per uždarų figūrų vidurį, todėl tekstas piešiamas pavieniais brūkšniais. Atviros linijos piešiamos tokios, kokios yra.
+287|Spustelėkite {} virš darbo srities, kad joje matytumėte šias linijas.

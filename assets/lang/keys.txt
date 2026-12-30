@@ -285,3 +285,4 @@
 284	The drawing is higher than the way round the workpiece ({} mm)
 285	Centre line
 286	One line along the middle of the closed shapes, so text is drawn with single strokes. Open lines are drawn as they are.
+287	Click {} above the work area to see these lines on it.

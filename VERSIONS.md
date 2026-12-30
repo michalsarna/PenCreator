@@ -2,6 +2,12 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.4.9
+
+* **Layers tab:** under **Drawing** a hint says that **Toolpaths** above the work area shows the lines of the fill, the centre line or the picture on the work area. It is shown for these ways of drawing while the toolpaths are off.
+* **The progress of a job in the status bar**: while a job runs or is paused, the bar at the bottom of the window shows a progress bar with the percentage, on every tab, as LightCreator does.
+* **Objects beside the work area are seen on a dark background** (baseCreator v4.0.6): a black line on a nearly black space around the work area was hardly seen. There, a colour that does not stand out is drawn lighter; on the work area the objects keep the colours of their layers, and an object across the edge has each part in the colour for its background. The colours of the layers do not change.
+
 ## v1.4.8
 
 * **Centre line, a new way of drawing a layer** (#301): the pen draws one line along the middle of the smaller width of every closed shape, so text in any font is drawn with single strokes instead of its outlines. Choose it in **Layers → Drawing**. Where strokes meet, as in a **T**, they stay straight; dots are drawn as dots; open lines stay as they are.

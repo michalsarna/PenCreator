@@ -285,3 +285,4 @@
 284|Joonis on kõrgem kui detaili ümbermõõt ({} mm)
 285|Keskjoon
 286|Üks joon piki suletud kujundite keskkohta, nii et tekst joonistatakse ühekordsete joontega. Avatud jooned joonistatakse nii, nagu need on.
+287|Klõpsake tööala kohal {}, et näha neid jooni tööalal.

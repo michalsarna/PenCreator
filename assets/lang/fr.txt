@@ -285,3 +285,4 @@
 284|Le dessin est plus haut que le tour de la pièce ({} mm)
 285|Ligne médiane
 286|Une ligne au milieu des formes fermées : le texte est tracé en traits simples. Les lignes ouvertes sont tracées telles quelles.
+287|Cliquez sur {} au-dessus de la zone de travail pour y voir ces lignes.

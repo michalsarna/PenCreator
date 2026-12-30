@@ -285,3 +285,4 @@
 284|Bản vẽ cao hơn chu vi phôi ({} mm)
 285|Đường giữa
 286|Một đường dọc giữa các hình kín, nên chữ được vẽ bằng nét đơn. Các đường hở được vẽ nguyên như vậy.
+287|Nhấp vào {} phía trên vùng làm việc để xem các đường này trên đó.

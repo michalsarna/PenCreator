@@ -285,3 +285,4 @@
 284|Zīmējums ir augstāks par sagataves apkārtmēru ({} mm)
 285|Viduslīnija
 286|Viena līnija pa slēgto formu vidu, tāpēc teksts tiek zīmēts ar vienkāršiem vilcieniem. Atvērtās līnijas tiek zīmētas tādas, kādas tās ir.
+287|Noklikšķiniet uz {} virs darba laukuma, lai tajā redzētu šīs līnijas.

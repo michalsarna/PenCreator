@@ -285,3 +285,4 @@
 284|Ritningen är högre än arbetsstyckets omkrets ({} mm)
 285|Mittlinje
 286|En linje längs mitten av de slutna formerna, så att text ritas med enkla streck. Öppna linjer ritas som de är.
+287|Klicka på {} ovanför arbetsytan för att se de här linjerna på den.

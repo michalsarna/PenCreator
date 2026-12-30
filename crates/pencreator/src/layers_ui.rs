@@ -106,6 +106,7 @@ impl App {
         let units = self.device.units;
         let mut assign = false;
         let mut open_pens = false;
+        let toolpaths_on = self.toolpaths_on;
         {
             let presets_ui = &mut self.presets_ui;
             ui.horizontal(|ui| {
@@ -179,6 +180,10 @@ impl App {
                 });
                 ui.add_space(4.0);
                 ui.label(RichText::new(tr(l.draw.hint())).color(theme::text_dim()));
+                // The work area shows the shapes themselves: what is drawn instead of their outlines is seen with the toolpaths on.
+                if l.draw != Draw::Outline && !toolpaths_on {
+                    ui.label(RichText::new(trf("Click {} above the work area to see these lines on it.", &[&tr("Toolpaths")])).color(theme::text_dim()));
+                }
                 ui.add_space(6.0);
                 if ui.button(trf("Put the selected shapes on this layer", &[])).clicked() {
                     assign = true;

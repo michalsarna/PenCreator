@@ -285,3 +285,4 @@
 284|Kresba je vyšší než obvod obrobku ({} mm)
 285|Střední čára
 286|Jedna čára středem uzavřených tvarů, takže text se kreslí jednoduchými tahy. Otevřené čáry se kreslí tak, jak jsou.
+287|Klikněte na {} nad pracovní plochou, tyto čáry se na ní zobrazí.

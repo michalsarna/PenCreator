@@ -285,3 +285,4 @@
 284|Id-disinn huwa itwal mill-perimetru tal-biċċa ({} mm)
 285|Linja tan-nofs
 286|Linja waħda tul in-nofs tal-forom magħluqa, biex it-test jitpinġa b'linji singoli. Il-linji miftuħa jitpinġu kif inhuma.
+287|Ikklikkja {} fuq iż-żona tax-xogħol biex tara dawn il-linji fiha.

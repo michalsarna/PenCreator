@@ -285,3 +285,4 @@
 284|Çizim iş parçasının çevresinden ({} mm) yüksek
 285|Orta çizgi
 286|Kapalı şekillerin ortasından geçen tek çizgi; böylece metin tek çizgilerle çizilir. Açık çizgiler olduğu gibi çizilir.
+287|Bu çizgileri çalışma alanında görmek için üstündeki {} düğmesine tıklayın.

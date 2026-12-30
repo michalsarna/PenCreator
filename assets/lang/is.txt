@@ -285,3 +285,4 @@
 284|Teikningin er hærri en ummál vinnustykkisins ({} mm)
 285|Miðlína
 286|Ein lína eftir miðju lokuðu formanna, svo texti er teiknaður með einföldum strikum. Opnar línur eru teiknaðar eins og þær eru.
+287|Smelltu á {} fyrir ofan vinnusvæðið til að sjá þessar línur á því.

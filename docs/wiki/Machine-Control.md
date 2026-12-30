@@ -32,6 +32,7 @@ Set the link in **Machine → Device settings…**, page **Connection** (**Seria
 * **Notes of the project:** the text of the **Description** tab is written after the name at the top of the program as `(Note: …)` lines (brackets become `<` `>`, at most 60 lines of 100 characters).
 * **Preview:** **Plotter → Plot of the job…** and the **Preview…** button open the preview as a tab of the work area, next to the drawings. Its menu (right click on the tab) has **Open in a separate window**; **Back to the main window** puts it back. See [Quick Start](Quick-Start#5-look-at-the-plot).
 * **Pauses:** When the program reaches a change of the pen, the machine stops there and a window says which pen to put in. **Continue the job** goes on, **Stop the job** ends it. While the job waits you can jog and zero on the Control tab.
+* **Status bar:** the bar at the bottom of the window shows the state of the machine and, while a job runs or is paused, a progress bar with the percentage of the lines the controller has taken.
 * Errors and alarms that come during a job are counted and the first line of each is remembered.
 
 ## Machine menu

@@ -285,3 +285,4 @@
 284|Risba je višja od oboda obdelovanca ({} mm)
 285|Srednja črta
 286|Ena črta po sredini zaprtih oblik, zato se besedilo riše z enojnimi potezami. Odprte črte se narišejo take, kot so.
+287|Kliknite {} nad delovnim območjem, da na njem vidite te črte.

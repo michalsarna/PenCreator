@@ -285,3 +285,4 @@
 284|O desenho é mais alto do que o perímetro da peça ({} mm)
 285|Linha central
 286|Uma linha pelo meio das formas fechadas, para que o texto seja desenhado com traços simples. As linhas abertas são desenhadas como estão.
+287|Clique em {} acima da área de trabalho para ver nela estas linhas.
