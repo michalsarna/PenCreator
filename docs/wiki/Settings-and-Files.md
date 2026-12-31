@@ -26,3 +26,7 @@ The settings of PenCreator are stored in one file, `app.ron`: the language, the 
 * A project that has a file is saved to it in the background, without a message; a window tells you only when the saving failed, and the project stays unsaved then.
 * While a job is sent to the machine, the computer does not go to sleep by itself (closing the lid of a laptop still puts it to sleep).
 * The **Settings** menu has **View options…**, **Program options…** (**Look for a newer version when the program starts**), **Plugins…**, the **Language** (30) and the **Colour scheme** (14).
+
+## One copy at a time
+
+The program runs once: started again, also by opening a project from the file browser, it opens the project in the window that is already there and brings it to the front. BaseCreator, LightCreator, MillCreator and PenCreator still run side by side. A copy with a data folder of its own (the environment variable `BASECREATOR_DIR`) counts as another program.
