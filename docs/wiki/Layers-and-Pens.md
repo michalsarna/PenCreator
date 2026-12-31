@@ -40,6 +40,7 @@ Under the list are **Save preset…** and **Load preset** (see [Layer presets](#
 | **Pen** | A pen of the [pen library](#the-pen-library), or **No pen chosen**. The **…** button opens the library. Choosing a pen sets the **Pen width** to the larger size of its mark. |
 | **Pen width** | The width of the line the pen makes, 0.01 … 20 mm. Without a pen of the library it is the thickness of the line in the preview. |
 | **Speed** | The speed of the pen on the paper, 1 … 100000 mm/min (the `F` of the `G1` moves). |
+| **Slower on short lines** | Off by default. Lines shorter than **Shorter than** are drawn at the **Speed of short lines**, so small letters and details come out cleaner. The whole line counts (a circle by its way round): a long curve keeps the speed of the layer. Fill lines count too. |
 | **Picture method** | Only for **Picture**: **Dithered rows**, **Dots** or **Hatching by tone**. |
 | **Dithering** | Only for **Dithered rows** and **Dots**: how the picture is turned into dots: **Threshold**, **Floyd-Steinberg**, **Jarvis**, **Stucki**, **Atkinson**, **Ordered** or **Grayscale** (each has a tip). |
 | **Fill line gap** | For a fill and for a picture: the distance between the lines, 0.02 … 100 mm. |

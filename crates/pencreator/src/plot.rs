@@ -32,6 +32,8 @@ pub struct Move {
     pub from: P2,
     pub to: P2,
     pub layer: usize,
+    /// A part of a line that is short for its layer (`PenLayer::short`).
+    pub short: bool,
 }
 
 impl Move {
@@ -120,7 +122,7 @@ impl Program {
             .enumerate()
             .map(|(i, m)| base_core::motion::Block {
                 to: [m.to[0], m.to[1], 0.0],
-                feed: if m.kind == MoveKind::Travel { dev.rapid } else { layers.get(m.layer).map_or(1000.0, |l| l.speed) },
+                feed: if m.kind == MoveKind::Travel { dev.rapid } else { layers.get(m.layer).map_or(1000.0, |l| l.speed_of(m.short)) },
                 stop: i > 0 && (self.moves[i - 1].kind != m.kind || self.moves[i - 1].to != m.from),
             })
             .collect();
@@ -164,7 +166,7 @@ fn keep_out_of_zones(prog: &mut Program, dev: &Device) {
                 Some(way) => {
                     let mut at = m.from;
                     for p in way {
-                        moves.push(Move { kind: MoveKind::Travel, from: at, to: [p.x, p.y], layer: m.layer });
+                        moves.push(Move { kind: MoveKind::Travel, from: at, to: [p.x, p.y], layer: m.layer, short: false });
                         at = [p.x, p.y];
                     }
                     moves.push(Move { from: at, ..m.clone() });
@@ -683,7 +685,7 @@ fn run_layers(g: &mut Gen, scene: &Scene, layers: &[PenLayer], dev: &Device) {
         if g.pen.as_ref().is_some_and(|p| *p != key) && dev.pen_change.enabled && !g.prog.moves.is_empty() {
             let at = [dev.pen_change.x, dev.pen_change.y];
             if at != g.at {
-                g.prog.moves.push(Move { kind: MoveKind::Travel, from: g.at, to: at, layer: g.last_layer });
+                g.prog.moves.push(Move { kind: MoveKind::Travel, from: g.at, to: at, layer: g.last_layer, short: false });
                 g.at = at;
             }
         }
@@ -706,9 +708,11 @@ fn run_layers(g: &mut Gen, scene: &Scene, layers: &[PenLayer], dev: &Device) {
                 if s.pts.iter().any(|p| p[0] < -0.01 || p[1] < -0.01 || p[0] > dev.area.x + 0.01 || p[1] > dev.area.y + 0.01) {
                     g.outside = true;
                 }
+                // By the whole line, not by its parts: a curve is made of many tiny ones.
+                let short = l.short.is_some_and(|k| k.is_short(stroke_length(&s)));
                 let first = s.pts[0];
                 if first != g.at {
-                    g.prog.moves.push(Move { kind: MoveKind::Travel, from: g.at, to: first, layer: li });
+                    g.prog.moves.push(Move { kind: MoveKind::Travel, from: g.at, to: first, layer: li, short: false });
                     g.at = first;
                 }
                 for pass in 0..l.passes.max(1) {
@@ -730,12 +734,12 @@ fn run_layers(g: &mut Gen, scene: &Scene, layers: &[PenLayer], dev: &Device) {
                     }
                     if pts[0] != g.at {
                         // Back to the other end with the pen down would draw a line: lift it instead.
-                        g.prog.moves.push(Move { kind: MoveKind::Travel, from: g.at, to: pts[0], layer: li });
+                        g.prog.moves.push(Move { kind: MoveKind::Travel, from: g.at, to: pts[0], layer: li, short: false });
                         g.at = pts[0];
                     }
                     for q in pts.iter().skip(1) {
                         if *q != g.at {
-                            g.prog.moves.push(Move { kind: MoveKind::Draw, from: g.at, to: *q, layer: li });
+                            g.prog.moves.push(Move { kind: MoveKind::Draw, from: g.at, to: *q, layer: li, short });
                             g.at = *q;
                         }
                     }
@@ -943,6 +947,9 @@ pub fn to_gcode_info(prog: &Program, dev: &Device, layers: &[PenLayer], pens: &P
                 let part = order.iter().position(|&x| x == layer).map_or(0, |p| p + 1);
                 g.push_str(&format!("({})\n", note_text(&format!("Part {part} of {} of the job: {}", order.len(), l.draw.label()))));
                 g.push_str(&format!("({})\n", note_text(&format!("Speed {} mm/min, {} passes", num(l.speed), l.passes.max(1)))));
+                if let Some(k) = l.short {
+                    g.push_str(&format!("({})\n", note_text(&format!("Lines shorter than {} mm: {} mm/min", num(k.below), num(k.speed)))));
+                }
                 here = Here { layer_name: l.name.clone(), layer_index: layer, total_layers: layers.len() };
                 let pen = pen_key(l);
                 if current.as_ref() != Some(&pen) {
@@ -990,7 +997,7 @@ pub fn to_gcode_info(prog: &Program, dev: &Device, layers: &[PenLayer], pens: &P
                     down(&mut g);
                     pen_down = true;
                 }
-                let speed = layers.get(m.layer).map_or(1000.0, |l| l.speed);
+                let speed = layers.get(m.layer).map_or(1000.0, |l| l.speed_of(m.short));
                 let f = if feed == speed { String::new() } else { format!(" F{}", num(speed)) };
                 feed = speed;
                 g.push_str(&format!("G1 X{} Y{}{f}\n", num(x), num(y)));
@@ -1555,6 +1562,36 @@ mod tests {
         assert!(generate(&scene, &layers, &dev).warnings.iter().any(|w| w.text().contains("Clip")));
         let back: Device = serde_json::from_str(&serde_json::to_string(&dev).unwrap()).unwrap();
         assert_eq!(back.zones, dev.zones);
+    }
+
+    #[test]
+    fn short_lines_have_their_own_speed_and_a_long_curve_of_tiny_parts_keeps_the_one_of_the_layer() {
+        let mut scene = Scene::default();
+        square(&mut scene, 0, 10.0, 10.0, 2.0);
+        scene.add(0, Kind::Ellipse { w: 60.0, h: 60.0 }, Xf::translate(100.0, 100.0));
+        let dev = Device::dummy();
+        let mut layers = default_layers();
+        let pens = PenLibrary::default();
+        let plain = to_gcode(&generate(&scene, &layers, &dev), &dev, &layers, &pens, "t");
+        let slow = generate(&scene, &layers, &dev).estimate_seconds(&dev, &layers);
+        layers[0].short = Some(base_core::short_lines::ShortLines { below: 10.0, speed: 600.0 });
+        let p = generate(&scene, &layers, &dev);
+        let near = |m: &&Move| m.kind == MoveKind::Draw && m.to[0] < 20.0;
+        assert_eq!(p.moves.iter().filter(near).count(), 4);
+        assert!(p.moves.iter().filter(near).all(|m| m.short));
+        assert!(p.moves.iter().filter(|m| m.kind == MoveKind::Draw && m.to[0] > 20.0).all(|m| !m.short), "the circle is long, its parts are not");
+        let g = to_gcode(&p, &dev, &layers, &pens, "t");
+        assert!(g.contains("F600") && g.contains("F3000"), "{g}");
+        assert!(p.estimate_seconds(&dev, &layers) > slow, "the estimate knows it");
+        // Nothing else changes in the file.
+        let same = |t: &str| t.lines().filter(|l| !l.contains("shorter than")).map(|l| l.split(" F").next().unwrap().to_string()).collect::<Vec<_>>();
+        assert_eq!(same(&g), same(&plain));
+        assert!(!plain.contains("F600") && !plain.contains("shorter"));
+        // The clock of the job reads the same time from the lines that are sent, a little more for the first and the last way.
+        let lines = base_ui::link::clean_gcode(&g);
+        let t = base_core::job_time::LineTimes::of(&lines, &base_core::job_time::Pace { rapid: dev.rapid, motion: dev.motion, dwell: dev.flavour.dwell }).total();
+        let e = p.estimate_seconds(&dev, &layers);
+        assert!(t >= e - 0.5 && t < e + 5.0, "{t} vs {e}");
     }
 
     #[test]

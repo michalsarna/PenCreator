@@ -188,3 +188,38 @@ fn grbl_sim_a_drag_knife_cuts_the_outlines_with_the_offset_and_ends_up_at_zero()
     s.wait_idle_at(0.0, 0.0, 60.0);
     assert!(s.errors().is_empty(), "GRBL rejected lines: {:?}", s.errors_described());
 }
+
+#[test]
+#[ignore = "needs grbl-sim: tools/grbl-sim/build.sh of baseCreator"]
+fn grbl_sim_the_clock_of_the_job_tells_how_long_it_still_takes() {
+    use base_core::job_time::{LineTimes, Pace};
+    use base_ui::job_clock::{JobClock, JobNow};
+    let mut s = Session::connect();
+    s.wait_banner();
+    s.fast_machine(&[]);
+    // A circle of tiny parts and squares with the pen going up and down (with its waits) between them: about 15 seconds.
+    let mut scene = Scene::default();
+    scene.add(0, Kind::Ellipse { w: 60.0, h: 60.0 }, Xf::translate(60.0, 60.0));
+    for i in 0..5 {
+        square(&mut scene, 0, 100.0 + 20.0 * i as f64, 20.0, 15.0);
+    }
+    let dev = Device::dummy();
+    let job = job_of(&scene, &dev);
+    let mut clock = JobClock::default();
+    clock.start(LineTimes::of(&job, &Pace { rapid: dev.rapid, motion: dev.motion, dwell: dev.flavour.dwell }));
+    let n = job.len();
+    let mut seen: Vec<(f64, f64)> = vec![];
+    s.link.send(Cmd::Job(job));
+    s.wait("the job is done", 60.0, |v| {
+        clock.follow(JobNow::of(true, false, &v.state, v.progress.0));
+        seen.push((clock.elapsed().unwrap(), clock.left().unwrap()));
+        v.progress == (n, n)
+    });
+    let took = seen.last().unwrap().0;
+    for part in [0.3, 0.5, 0.7, 0.9] {
+        let (elapsed, left) = seen.iter().find(|(e, _)| *e >= took * part).unwrap();
+        eprintln!("after {elapsed:.1} of {took:.1} s: {left:.1} s left");
+        assert!((elapsed + left - took).abs() < 0.25 * took, "after {elapsed:.1} s: {left:.1} s left of {took:.1} s");
+    }
+    assert!(seen.last().unwrap().1 < 0.15 * took);
+}

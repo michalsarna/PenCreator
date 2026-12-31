@@ -143,6 +143,7 @@ impl App {
                     ui.label(tr("Speed"));
                     changed |= ui.add(egui::DragValue::new(&mut l.speed).range(1.0..=100000.0).unit(" mm/min")).changed();
                     ui.end_row();
+                    changed |= base_ui::short_lines_ui::rows(ui, units, l.speed, &mut l.short);
                     if l.draw.is_picture() {
                         ui.label(tr("Picture method"));
                         egui::ComboBox::from_id_salt("layer_picture").selected_text(tr(l.picture.label())).width(200.0).show_ui(ui, |ui| {

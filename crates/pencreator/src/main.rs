@@ -349,7 +349,7 @@ struct App {
     /// The web server and API (Program options).
     web: base_ui::web_api::WebApi,
     /// When the running job started and how long it was thought to take (for the web page).
-    web_job: Option<(std::time::Instant, f64)>,
+    clock: base_ui::job_clock::JobClock,
     /// The last tab was closed: asking whether to close the program or to go back to the start screen.
     ask_quit: bool,
     /// Saves the projects in the background.
@@ -609,7 +609,7 @@ impl App {
             setup: Default::default(),
             sides_save: Default::default(),
             web: base_ui::web_api::WebApi::from_saved("PenCreator", base_ui::web_api::PORT_PENCREATOR, &|k| saved(k)),
-            web_job: None,
+            clock: Default::default(),
             update: Default::default(),
             show_program_options: false,
             show_project_info: false,
@@ -1135,10 +1135,7 @@ impl App {
                     (tr("Disconnected").to_string(), theme::text_dim())
                 };
                 ui.label(RichText::new(text).color(color));
-                if self.machine.job_running() {
-                    let (done, total) = self.machine.progress;
-                    ui.add(egui::ProgressBar::new(done as f32 / total as f32).desired_width(120.0).desired_height(16.0).show_percentage());
-                }
+                base_ui::job_clock::show(ui, self.machine.progress, &self.clock);
             });
         });
     }
@@ -1743,6 +1740,9 @@ impl EditorHost for App {
         }
         let units = base_ui::editor::EditorHost::units(self);
         base_ui::rotary_ui::paint(v.painter, &|p| self.w2s(v.origin, p), v.bed, units, &self.device.rotary, self.device.area.y);
+        if let Some((p, pen)) = self.live_pen() {
+            base_ui::live_tool::paint(v.painter, self.w2s(v.origin, p), pen);
+        }
     }
 }
 
@@ -2002,7 +2002,7 @@ fn main() -> eframe::Result {
         Ok(event_loop.run_app_on_demand(&mut app)?)
     }
     #[cfg(not(target_os = "macos"))]
-    eframe::run_native("PenCreator", opts, creator)
+    base_ui::window_start::run("PenCreator", opts, creator)
 }
 
 #[cfg(test)]

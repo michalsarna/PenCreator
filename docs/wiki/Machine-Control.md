@@ -33,6 +33,8 @@ Set the link in **Machine → Device settings…**, page **Connection** (**Seria
 * **Preview:** **Plotter → Plot of the job…** and the **Preview…** button open the preview as a tab of the work area, next to the drawings. Its menu (right click on the tab) has **Open in a separate window**; **Back to the main window** puts it back. See [Quick Start](Quick-Start#5-look-at-the-plot).
 * **Pauses:** When the program reaches a change of the pen, the machine stops there and a window says which pen to put in. **Continue the job** goes on, **Stop the job** ends it. While the job waits you can jog and zero on the Control tab.
 * **Status bar:** the bar at the bottom of the window shows the state of the machine and, while a job runs or is paused, a progress bar with the percentage of the lines the controller has taken.
+* **The times of the job:** beside the progress bar, how long the job has run and about how long it still takes (**Elapsed 0:04:12, left 0:08:48**); hold the pointer over them for the estimate of the whole job. The time left counts the waits and, when the accelerations of the device are known, the speeding up and slowing down; it follows the pace the machine really keeps and stands still during a pause.
+* **The place of the pen:** while the plotter is connected, a mark on the work area shows where the pen is: a red dot when it is on the paper, a blue ring when it is up. It is orange when the plotter does not tell (a pen lifted by G-code of your own, a servo that is not driven, GRBL before 1.1 with a servo). During a job the preview of the plot has the mark too.
 * Errors and alarms that come during a job are counted and the first line of each is remembered.
 
 ## Machine menu

@@ -106,6 +106,9 @@ pub struct PenLayer {
     pub pen_width: f64,
     /// The speed of the pen on the paper (mm/min).
     pub speed: f64,
+    /// Its short lines have a speed of their own.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub short: Option<base_core::short_lines::ShortLines>,
     /// The angle of the fill lines (degrees).
     pub hatch_angle: f64,
     /// The distance between fill lines (mm).
@@ -140,6 +143,11 @@ impl PenLayer {
         self.pen_width = p.thickest().clamp(0.01, 20.0);
     }
 
+    /// The speed of a line on the paper: of a short one its own, when the layer has one.
+    pub fn speed_of(&self, short: bool) -> f64 {
+        self.short.filter(|_| short).map_or(self.speed, |s| s.speed)
+    }
+
     pub fn color32(&self) -> egui::Color32 {
         egui::Color32::from_rgb(self.color[0], self.color[1], self.color[2])
     }
@@ -149,6 +157,9 @@ impl PenLayer {
         let ok = |v: f64, lo: f64, hi: f64| v.is_finite() && v >= lo && v <= hi;
         if !ok(self.pen_width, 0.01, 20.0) || !ok(self.speed, 1.0, 100_000.0) || !ok(self.hatch_angle, -360.0, 360.0) || !ok(self.hatch_gap, 0.02, 100.0) || self.passes == 0 || self.passes > MAX_PASSES {
             return Err(format!("layer {}: a number is out of range", self.name));
+        }
+        if let Some(s) = &self.short {
+            s.check().map_err(|e| format!("layer {}: {e}", self.name))?;
         }
         if self.name.len() > 120 {
             return Err("a layer name is too long".into());
@@ -197,6 +208,7 @@ pub fn default_layers() -> Vec<PenLayer> {
                 draw,
                 pen_width: 0.4,
                 speed: 3000.0,
+                short: None,
                 hatch_angle: 45.0,
                 hatch_gap: 0.4,
                 cross_hatch: false,
