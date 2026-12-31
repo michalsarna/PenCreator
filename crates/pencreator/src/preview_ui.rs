@@ -377,7 +377,8 @@ impl App {
             let drawn = on.shapes.iter().filter(|s| self.layers.get(s.layer).is_some_and(|l| l.enabled && l.visible));
             let parts = base_ui::dims::Features::of(drawn, &|p| base_core::geom::Pt::new(p.x, h - p.y));
             let shown = base_ui::editor::EditorHost::units(self);
-            let sheet = Sheet { back: base_ui::editor::EditorHost::workspace_fill(self), size: (w, h), fill: paper, parts: &parts, units: (shown, self.device.units) };
+            let live = self.live_pen().filter(|_| self.machine.job_active()).map(|(p, pen)| ([p.x, h - p.y], pen));
+            let sheet = Sheet { back: base_ui::editor::EditorHost::workspace_fill(self), size: (w, h), fill: paper, parts: &parts, units: (shown, self.device.units), live };
             show_plot(ui, &mut self.view, prog, &self.layers, &self.pens, &sheet);
         }
         want_b.filter(|want| side_b != Some(*want))
@@ -453,6 +454,8 @@ struct Sheet<'a> {
     parts: &'a base_ui::dims::Features,
     /// The units of the program and those of the machine.
     units: (base_core::units::Units, base_core::units::Units),
+    /// Where the pen of the plotter is while a job runs (Y up).
+    live: Option<([f64; 2], base_ui::live_tool::ToolAt)>,
 }
 
 fn show_plot(ui: &mut egui::Ui, view: &mut PlotView, prog: &Program, layers: &[crate::layers::PenLayer], pens: &crate::pens::PenLibrary, sheet: &Sheet) {
@@ -565,6 +568,9 @@ fn show_plot(ui: &mut egui::Ui, view: &mut PlotView, prog: &Program, layers: &[c
     }
     if let Some(p) = pen_at {
         painter.circle_stroke(at(p), 5.0, Stroke::new(1.5, Color32::from_rgb(0xd0, 0x30, 0x30)));
+    }
+    if let Some((p, pen)) = sheet.live {
+        base_ui::live_tool::paint(&painter, at(p), pen);
     }
     if view.show_dims {
         let to = |p: base_core::geom::Pt| at([p.x, p.y]);

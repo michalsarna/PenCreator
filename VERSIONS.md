@@ -2,6 +2,13 @@
 
 Each release gets the next version number. Newest first.
 
+## v1.5.0
+
+* **The times of a running job in the status bar** (#310; baseCreator v4.0.7): beside the progress bar there is how long the job has run and about how long it still takes. The time left counts the waits and the speeding up of the machine, follows the pace it really keeps (a changed speed override too), and stands still during a pause.
+* **The place of the pen on the work area** (#310): while the plotter is connected, a mark shows where the pen is: a red dot with the pen on the paper, a blue ring with the pen up, orange when the plotter does not tell. During a job it is in the preview of the plot too.
+* **Slower on short lines** (**Layers**, under **Speed**; off by default): lines shorter than a length you choose get a speed of their own, so small letters and details come out cleaner. The whole line counts, so a long curve keeps the speed of the layer. (#310)
+* **The program starts on Windows without OpenGL 2** (baseCreator v4.0.8): on a virtual machine, a remote desktop or a computer with only the basic display driver it used to end at once without a word. The window is then drawn with DirectX 12, which comes with Windows. When neither works, a message says so.
+
 ## v1.4.9
 
 * **Layers tab:** under **Drawing** a hint says that **Toolpaths** above the work area shows the lines of the fill, the centre line or the picture on the work area. It is shown for these ways of drawing while the toolpaths are off.

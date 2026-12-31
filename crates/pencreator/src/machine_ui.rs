@@ -154,6 +154,7 @@ impl App {
                 Notice::Probed { .. } | Notice::TlsReference { .. } | Notice::TlsTool { .. } | Notice::TlsTest { .. } | Notice::TlsFailed | Notice::CenterFound { .. } | Notice::CenterFailed => {}
             }
         }
+        self.clock.follow(self.machine.job_now());
         // The layers of the job that are done by now: a picture each, for the time-lapse of the camera.
         for _ in 0..self.layer_watch.progress(self.machine.progress.0) {
             self.rigs.recorders().into_iter().for_each(|r| r.layer_done(std::time::Instant::now()));
@@ -185,12 +186,30 @@ impl App {
         }
     }
 
+    /// Where the pen is on the work area (Y down, as the shapes) and whether it is on the paper, when the plotter has said it.
+    pub(crate) fn live_pen(&self) -> Option<(base_core::geom::Pt, base_ui::live_tool::ToolAt)> {
+        use base_ui::live_tool::ToolAt;
+        let at = base_ui::editor::EditorHost::work_axes(self).point(self.machine.work_xy()?);
+        let pen = &self.device.pen;
+        let nearer = |v: f64| if (v - pen.down).abs() < (v - pen.up).abs() { ToolAt::Down } else { ToolAt::Up };
+        let state = match (self.machine.pen_down, pen.lift) {
+            (Some(down), _) => if down { ToolAt::Down } else { ToolAt::Up },
+            (None, crate::device::Lift::Z) if self.machine.wpos[2].is_finite() => nearer(self.machine.wpos[2]),
+            // The older GRBL does not report the S value, and with the output off (S 0) the servo is not driven.
+            (None, crate::device::Lift::Servo) if self.machine.controller() == base_core::machine::Controller::Grbl && (self.machine.spindle != 0.0 || pen.up == 0.0 || pen.down == 0.0) => nearer(self.machine.spindle),
+            _ => ToolAt::Unknown,
+        };
+        Some((at, state))
+    }
+
     /// The job is handed to the machine, with its photos aside.
-    fn send_job(&mut self, lines: Vec<String>, before: Vec<String>, after: Vec<String>) {
+    pub(crate) fn send_job(&mut self, lines: Vec<String>, before: Vec<String>, after: Vec<String>) {
         // A picture after each layer of the time-lapse of the camera, when it is on.
         self.layer_watch.start(link::layer_marks(&lines));
         let setup = self.trip_setup();
         let trip_lines = if setup.park.enabled { lines.clone() } else { vec![] };
+        let pace = base_core::job_time::Pace { rapid: self.device.rapid, motion: self.device.motion, dwell: self.device.flavour.dwell };
+        self.clock.start(base_core::job_time::LineTimes::of(&lines, &pace));
         self.machine.start_job(lines, before, after, false);
         let m = &mut self.machine;
         self.trips.start(&trip_lines, Some(setup), &mut |c| m.photo_cmd(c));
@@ -326,7 +345,6 @@ impl App {
         let lines = base_core::gcode_split::split_long_lines(&lines, &self.device.control.split);
         let Some((before, after)) = self.hook_lines() else { return };
         self.machine.info(trf("Starting job: {} lines, ~{}", &[&lines.len(), &base_ui::widgets::fmt_time(secs)]));
-        self.web_job = Some((std::time::Instant::now(), secs));
         if self.device.control.check_first && from == 0 {
             // The real job waits for a clean check run.
             self.after_check = Some(AfterCheck { lines: lines.clone(), before, after });
@@ -611,6 +629,37 @@ mod tests {
                 }
             }
         });
+    }
+
+    #[test]
+    fn the_live_pen_is_where_the_machine_says_and_down_when_its_z_its_servo_or_the_plotter_says_so() {
+        use base_ui::live_tool::ToolAt;
+        let mut a = App::build(&egui::Context::default(), None, false);
+        assert!(a.live_pen().is_none(), "not connected");
+        a.machine.connected = true;
+        assert!(a.live_pen().is_none(), "no place is known yet");
+        // Every corner the zero can be at: the mark is on the point the G-code went to.
+        for origin in [crate::device::Origin::FrontLeft, crate::device::Origin::FrontRight, crate::device::Origin::BackLeft, crate::device::Origin::BackRight] {
+            a.device.origin = origin;
+            let (x, y) = crate::plot::machine_xy(&a.device, 30.0, 40.0);
+            a.machine.wpos = [x, y, a.device.pen.down];
+            let (p, _) = a.live_pen().unwrap();
+            assert!((p.x - 30.0).abs() < 1e-9 && (p.y - (a.device.area.y - 40.0)).abs() < 1e-9, "{origin:?}: {p:?}");
+        }
+        a.device.pen = crate::device::PenLift { lift: crate::device::Lift::Z, up: 5.0, down: 0.0, delay_ms: 0.0 };
+        a.machine.wpos[2] = 0.0;
+        assert_eq!(a.live_pen().unwrap().1, ToolAt::Down);
+        a.machine.wpos[2] = 5.0;
+        assert_eq!(a.live_pen().unwrap().1, ToolAt::Up);
+        a.device.pen = crate::device::PenLift { lift: crate::device::Lift::Servo, up: 800.0, down: 300.0, delay_ms: 0.0 };
+        a.machine.spindle = 300.0;
+        assert_eq!(a.live_pen().unwrap().1, ToolAt::Down);
+        a.machine.spindle = 0.0;
+        assert_eq!(a.live_pen().unwrap().1, ToolAt::Unknown, "the servo is not driven");
+        a.device.pen.lift = crate::device::Lift::Custom;
+        assert_eq!(a.live_pen().unwrap().1, ToolAt::Unknown);
+        a.machine.pen_down = Some(true);
+        assert_eq!(a.live_pen().unwrap().1, ToolAt::Down, "a plotter with its own commands says it");
     }
 
     #[test]
