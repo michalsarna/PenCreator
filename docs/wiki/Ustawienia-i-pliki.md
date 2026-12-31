@@ -26,3 +26,7 @@ Ustawienia PenCreatora są w jednym pliku, `app.ron`: język, schemat kolorów, 
 * Projekt, który ma już plik, zapisuje się do niego w tle, bez komunikatu; okno pojawia się tylko wtedy, gdy zapis się nie uda, a projekt pozostaje wtedy niezapisany.
 * W czasie wysyłania zadania do maszyny komputer sam się nie usypia (zamknięcie klapy laptopa nadal go usypia).
 * Menu **Ustawienia** ma **Opcje widoku…**, **Opcje programu…** (**Szukaj nowszej wersji przy uruchamianiu programu**), **Wtyczki…**, **Język** (30) i **Schemat kolorów** (14).
+
+## Jedna kopia naraz
+
+Program działa w jednej kopii: uruchomiony jeszcze raz, także przez otwarcie projektu z przeglądarki plików, otwiera projekt w oknie, które już jest, i wysuwa je na wierzch. BaseCreator, LightCreator, MillCreator i PenCreator nadal działają obok siebie. Kopia z własnym folderem danych (zmienna środowiskowa `BASECREATOR_DIR`) liczy się jako inny program.
