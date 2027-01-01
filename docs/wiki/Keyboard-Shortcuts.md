@@ -75,7 +75,10 @@ A letter without Ctrl chooses a tool of the left palette (the letter is in the t
 | Wheel (or pinch) on the work area | Zooms about the pointer. |
 | Middle or right button drag | Pans the view, on the work area and beside it (with **Pan (H)** the left button does it; a right click that does not move opens the menu). |
 | Shift+click or Ctrl+click | Adds a shape to the selection, or takes it out. |
+| Dragging the line of a shape (or a picture, or a letter) | Moves it. |
+| Dragging from anywhere else, also inside a shape | Draws the selection rectangle. |
 | Shift while drawing a rectangle, ellipse, triangle, star, polygon, heart or spiral | Keeps the width and the height equal. |
+| Shift with **Line (L)** or **Polyline / pen (P)** | The line is level or upright, whichever way the pointer has gone further. |
 | Dragging a corner handle | Keeps the proportions; with Shift the width and the height change freely. |
 | Shift while turning | Turns in steps of 15°. |
 | Shift with **Zoom in (Z)** / **Zoom out (X)** | Zooms the other way. |

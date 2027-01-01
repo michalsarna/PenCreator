@@ -527,37 +527,15 @@ pub fn generate(scene: &Scene, layers: &[PenLayer], dev: &Device) -> Program {
     generate_with(scene, layers, dev, JobOptions::default())
 }
 
-/// The elements of the scene in the order they are drawn one by one: groups (even over several layers) and single shapes, each
-/// next one the nearest to where the pen was left (it starts at the corner of the work area where the moves start). Each element
-/// is a scene of its own shapes.
-fn elements_by_distance(scene: &Scene, dev: &Device) -> Vec<Scene> {
-    let mut elements: Vec<(Option<u64>, Vec<Shape>)> = vec![];
-    for s in &scene.shapes {
-        match s.group.and_then(|g| elements.iter().position(|(k, _)| *k == Some(g))) {
-            Some(i) => elements[i].1.push(s.clone()),
-            None => elements.push((s.group, vec![s.clone()])),
-        }
-    }
+/// The elements of the drawing in the order they are drawn (`base_core::elements`), each with its shapes on all the layers.
+fn elements_by_distance(scene: &Scene, layers: &[PenLayer], dev: &Device) -> Vec<Scene> {
+    // In a fill and for the line in the middle a shape inside another is its hole: the two are drawn together.
+    let areas = |s: &Shape| layers.get(s.layer).is_some_and(|l| l.draw.fills() || l.draw == Draw::CentreLine).then_some(s.layer);
     let (next_id, next_group) = scene.counters();
-    let center = |e: &[Shape]| -> Pt {
-        match e.iter().filter_map(|s| s.bounds()).reduce(base_core::geom::Rect::union) {
-            Some(b) => Pt::new((b.min.x + b.max.x) / 2.0, (b.min.y + b.max.y) / 2.0),
-            None => Pt::new(0.0, 0.0),
-        }
-    };
-    let mut left: Vec<(Pt, Vec<Shape>)> = elements.into_iter().map(|(_, e)| (center(&e), e)).collect();
     // The moves start at the bottom left of the work area; the scene counts from the top.
-    let (mut at, mut out) = (Pt::new(0.0, dev.area.y), vec![]);
-    while !left.is_empty() {
-        let next = (0..left.len()).min_by(|&a, &b| {
-            let d = |i: usize| (left[i].0.x - at.x).powi(2) + (left[i].0.y - at.y).powi(2);
-            d(a).total_cmp(&d(b))
-        });
-        let (c, e) = left.remove(next.unwrap_or(0));
-        at = c;
-        out.push(Scene::from_parts(e, next_id, next_group));
-    }
-    out
+    let from = Pt::new(0.0, dev.area.y);
+    let all: Vec<&Shape> = scene.shapes.iter().collect();
+    base_core::elements::by_distance(scene, &all, from, &areas).0.into_iter().map(|e| Scene::from_parts(e.into_iter().cloned().collect(), next_id, next_group)).collect()
 }
 
 /// The moves as `generate` makes them, with what the program asks of the job (`JobOptions`).
@@ -566,7 +544,7 @@ pub fn generate_with(scene: &Scene, layers: &[PenLayer], dev: &Device, opts: Job
     let scene = &*scene.without_nest_areas();
     let mut g = Gen { prog: Program::default(), at: [0.0, 0.0], images: 0, outside: false, too_many: false, budget: MAX_HATCH_LINES, pen: None, last_layer: 0, heading: [1.0, 0.0], knife_no_fill: false, knife_small: 0 };
     if opts.one_by_one {
-        let elements = elements_by_distance(scene, dev);
+        let elements = elements_by_distance(scene, layers, dev);
         let total = elements.len();
         for (i, element) in elements.iter().enumerate() {
             g.prog.notes.push(Note { at: g.prog.moves.len(), text: format!("Element {} of {total} start: {} objects", i + 1, element.shapes.len()), before_layer: true });
@@ -1311,6 +1289,30 @@ mod tests {
         let one = generate_with(&scene, &layers, &dev, JobOptions { one_by_one: true });
         assert_eq!(draw_order(&one), vec![(0, 0), (0, 1), (2, 0), (2, 1)]);
         assert_eq!(one.moves.iter().filter(|m| m.kind == MoveKind::Draw).count(), generate(&scene, &layers, &dev).moves.iter().filter(|m| m.kind == MoveKind::Draw).count());
+    }
+
+    /// A drawing grouped once more as a whole is still made part by part, the frame round the others last.
+    #[test]
+    fn the_parts_of_a_group_of_groups_are_elements_of_their_own() {
+        let mut layers = default_layers();
+        let mut scene = Scene::default();
+        let frame = scene.add(0, Kind::Rect { w: 200.0, h: 200.0 }, Xf::translate(0.0, 0.0));
+        let a = scene.add(0, Kind::Rect { w: 30.0, h: 30.0 }, Xf::translate(20.0, 20.0));
+        let b = scene.add(0, Kind::Rect { w: 30.0, h: 30.0 }, Xf::translate(60.0, 20.0));
+        let c = scene.add(0, Kind::Rect { w: 30.0, h: 30.0 }, Xf::translate(120.0, 120.0));
+        for sel in [vec![a, b], vec![frame, a, b, c]] {
+            let units = scene.units(&sel, &|_| false);
+            scene.group_units(&units).unwrap();
+        }
+        let sizes = |p: &Program| -> Vec<String> { p.notes.iter().filter(|n| n.text.contains("start:") && n.text.starts_with("Element")).map(|n| n.text.clone()).collect() };
+        let one = |layers: &[PenLayer]| generate_with(&scene, layers, &Device::dummy(), JobOptions { one_by_one: true });
+        let p = one(&layers);
+        assert_eq!(sizes(&p).len(), 3, "{:?}", sizes(&p));
+        let last = p.moves.iter().rev().find(|m| m.kind == MoveKind::Draw).unwrap();
+        assert!([last.from, last.to].iter().all(|q| q[0] < 1.0 || q[0] > 199.0 || (q[1] - Device::dummy().area.y).abs() < 1.0 || (q[1] - Device::dummy().area.y + 200.0).abs() < 1.0), "the frame last: {last:?}");
+        // In a fill the shapes inside the frame are its holes: all of it is one element.
+        layers[0].draw = Draw::Fill;
+        assert_eq!(sizes(&one(&layers)).len(), 1);
     }
 
     #[test]
